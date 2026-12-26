@@ -1,0 +1,11 @@
+{
+  "version": "R1",
+  "cuts": [25, 75],
+  "confidence": 0.75,
+  "guidance": [
+    "Check the source trace and context independently. A Normal label cannot exclude concerns.",
+    "Ask a reviewer to compare baseline, variability and deceleration patterns with the source trace.",
+    "Prioritize independent review of the source trace and context. Document any disagreement."
+  ],
+  "uncertain": "Flag for a second review. Check input units and the original trace before interpreting the label."
+}

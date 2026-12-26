@@ -1,0 +1,265 @@
+.film,
+.film .shot,
+.film img,
+.film video,
+.film canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.film {
+  z-index: -1;
+  overflow: hidden;
+}
+.film img,
+.film video {
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.film .shot {
+  opacity: 0;
+}
+.film .shot.selected {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film .shot {
+    transition: opacity 0.45s ease-in-out;
+  }
+}
+.identityPanel {
+  --gutter: clamp(32px, 4.8vw, 94px);
+  --edge: clamp(32px, 5.4vh, 80px);
+  background: #241d34;
+}
+.accessGate .identityPanel::before {
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #151124bd,
+      transparent 22%,
+      transparent 39%,
+      #1913297a 61%,
+      #191532ed 88%,
+      #15112ff5
+    ),
+    linear-gradient(95deg, #20172755, transparent 74%);
+}
+.identityPanel .brand,
+.identityPanel .product,
+.identityPanel .footnote {
+  position: relative;
+}
+.identityPanel .brand {
+  color: white;
+  margin-bottom: auto;
+  text-shadow: 0 1px 7px #23101b4f;
+}
+.identityPanel .product {
+  text-shadow: 0 2px 9px #16102980;
+}
+.identityPanel .product h2 {
+  font-weight: 620;
+  font-size: clamp(27px, 2.8vw, 58px);
+  text-wrap: balance;
+}
+.identityPanel .product p {
+  color: #f4f0f8;
+  text-wrap: pretty;
+  max-width: 26em;
+}
+.identityPanel .footnote {
+  color: #e1dcea;
+}
+.art-controls {
+  position: absolute;
+  top: calc(var(--edge) + 1px);
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.scene-picker,
+.art-controls .motion-control {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  border: 1px solid #fff6;
+  background: #1914299e;
+  border-radius: 99px;
+  box-shadow: 0 2px 12px #19112e10;
+  backdrop-filter: blur(14px);
+  padding: 3px;
+}
+.art-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: white;
+  border-radius: 99px;
+  height: 34px;
+  min-width: 36px;
+  font-weight: 550;
+  font-size: 12.5px;
+  padding: 0 11px;
+}
+.art-controls button:hover {
+  background-color: #ffffff30;
+}
+.art-controls button[aria-pressed='true'] {
+  background: #fff;
+  color: #352453;
+}
+.art-controls button:focus-visible {
+  outline: 3px solid #ffe1a4;
+  outline-offset: 3px;
+  z-index: 1;
+}
+.art-controls .motion-control {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+.art-controls .motion-control:hover {
+  background-color: #231b3a;
+}
+.art-controls .view-control svg {
+  width: 17px;
+  height: 17px;
+}
+.art-controls .motion-control svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.art .ultrasound {
+  background: radial-gradient(ellipse at center, #110f10, #1a1320);
+}
+.art .ultrasound :is(img, video) {
+  top: 10%;
+  height: 67%;
+  object-fit: contain;
+  mask-image: radial-gradient(ellipse closest-side at 50% 50%, black 65%, transparent 100%);
+}
+.scan-caption {
+  position: relative;
+  align-self: flex-start;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  margin-bottom: 12px;
+  color: #ffe3c7;
+}
+@media (max-width: 1570px) {
+  .view-control:not(.show-ultrasound) span {
+    display: none;
+  }
+  .art-controls .view-control {
+    padding: 0 9px;
+  }
+}
+@media (min-width: 831px) and (max-width: 1080px) {
+  .art-controls {
+    right: 25px;
+  }
+  .accessGate .identityPanel .brand {
+    font-size: 22px;
+  }
+}
+@media (max-width: 1210px) {
+  .show-ultrasound span {
+    font-size: 0;
+  }
+  .show-ultrasound span:after {
+    content: '3D';
+    font-size: 12px;
+  }
+}
+@media (min-width: 831px) and (max-width: 975px) {
+  .art-controls .view-control {
+    padding: 0 6px;
+    min-width: 32px;
+  }
+  .accessGate .identityPanel {
+    padding-left: 22px;
+  }
+  .accessGate .identityPanel .brand strong {
+    font-size: 14px;
+  }
+  .art-controls {
+    gap: 6px;
+    right: 20px;
+  }
+}
+@media (max-width: 830px) {
+  .accessGate .identityPanel {
+    --gutter: clamp(22px, 6vw, 54px);
+    padding: 22px var(--gutter);
+    min-height: clamp(144px, 22vh, 202px);
+    background: #221d39;
+    justify-content: center;
+    gap: 20px;
+  }
+  .identityPanel .brand {
+    margin: 0;
+  }
+  .identityPanel .art {
+    left: auto;
+    width: 70%;
+    mask-image: linear-gradient(90deg, transparent, #000 53%);
+  }
+  .identityPanel .art :is(img, video) {
+    object-position: 50% 49%;
+  }
+  .identityPanel .art .nursery :is(img, video) {
+    object-position: 50% 46%;
+  }
+  .accessGate .identityPanel:before {
+    background: linear-gradient(90deg, #231b3adc, #261c3755 48%, transparent 75%);
+  }
+  .art-controls {
+    position: relative;
+    inset: auto;
+    gap: 7px;
+  }
+
+  .art-controls button {
+    height: 32px;
+    min-width: 32px;
+  }
+  .art-controls .view-control {
+    padding: 0 6px;
+  }
+  .art-controls .motion-control {
+    width: 38px;
+    height: 38px;
+  }
+  .accessGate .identityPanel .ultrasound :is(img, video) {
+    width: 76%;
+    height: 100%;
+    top: 0;
+    left: 20%;
+    object-position: center;
+    object-fit: contain;
+  }
+  .scan-caption {
+    font-size: 11px;
+    position: absolute;
+    top: calc(50% + 54px);
+    margin: 0;
+  }
+}
+@media (max-width: 365px) {
+  .art-controls {
+    gap: 5px;
+  }
+  .art-controls .show-ultrasound {
+    gap: 3px;
+  }
+}

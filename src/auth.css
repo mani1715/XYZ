@@ -1,0 +1,313 @@
+.accessGate {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  grid-template-columns: 48% 1fr;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background: white;
+}
+.identityPanel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(32px, 5.4vh, 80px) clamp(32px, 4.8vw, 94px);
+  color: white;
+}
+.identityPanel:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.identityPanel .brand {
+  font-size: 26px;
+  letter-spacing: -1.15px;
+}
+.identityPanel .brand strong {
+  font-size: clamp(16px, 1.33vw, 22px);
+}
+.identityPanel .brand img {
+  background: white;
+  border-radius: 13px;
+  padding: 4px;
+}
+.product {
+  margin: 0 0 clamp(32px, 6vh, 85px);
+}
+.product h2 {
+  font-size: clamp(25px, 2.6vw, 49px);
+  line-height: 1.22;
+  letter-spacing: -1.3px;
+}
+.product p {
+  font-size: clamp(14px, 1.22vw, 21px);
+  line-height: 1.65;
+  max-width: 26em;
+  color: #e3e2ff;
+  margin-top: 13px;
+}
+.footnote,
+.privacy,
+.roles button,
+.credential,
+.accessHelp summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.footnote {
+  color: #e2defe;
+  font-size: 13px;
+}
+.loginPanel {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  padding: 40px clamp(36px, 6.5vw, 130px);
+}
+.loginContent {
+  width: min(100%, 414px);
+  margin: auto;
+  grid-row: 2;
+}
+.loginContent h1 {
+  letter-spacing: -1.2px;
+  font-size: clamp(29px, 2.45vw, 42px);
+  font-weight: 710;
+}
+.loginContent > p {
+  font-size: 15px;
+  margin-top: 10px;
+}
+.loginFields {
+  margin-top: 30px;
+  display: grid;
+  gap: 21px;
+}
+.loginFields label {
+  font-size: 14px;
+  font-weight: 560;
+  gap: 9px;
+}
+.roles {
+  background: #f3f5fa;
+  display: flex;
+  padding: 5px;
+  border: 1px solid #e9ecf5;
+  border-radius: 13px;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+.roles button {
+  flex: 1;
+  justify-content: center;
+  height: 43px;
+  border-radius: 9px;
+  font-weight: 570;
+  color: #536078;
+  line-height: 1.5;
+}
+.roles button svg {
+  width: 19px;
+  height: 19px;
+}
+.roles button[aria-pressed='true'] {
+  background: white;
+  color: var(--primary);
+  box-shadow:
+    0 1px 5px #2426531a,
+    0 1px 2px #24265312;
+}
+.credential {
+  position: relative;
+}
+.credential > svg {
+  position: absolute;
+  left: 15px;
+  color: #7a859d;
+  pointer-events: none;
+}
+.credential input {
+  min-height: 49px;
+  font-size: 14px;
+  border-radius: 10px;
+  padding: 0 44px;
+}
+.credential .iconBtn {
+  position: absolute;
+  right: 7px;
+}
+.loginFields .btn {
+  font-size: 15px;
+  min-height: 49px;
+  border-radius: 10px;
+  gap: 12px;
+  margin-top: 5px;
+}
+.loginFields .error {
+  margin-top: 0;
+}
+.loginFields .link {
+  justify-self: center;
+}
+.accessHelp {
+  margin-top: 23px;
+  text-align: center;
+  color: var(--muted);
+}
+.accessHelp summary {
+  justify-content: center;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 550;
+  gap: 5px;
+}
+.accessHelp summary::-webkit-details-marker {
+  display: none;
+}
+.accessHelp summary:hover {
+  color: var(--primary);
+}
+.accessHelp summary svg {
+  width: 15px;
+}
+.accessHelp[open] summary svg {
+  transform: rotate(180deg);
+}
+.accessHelp p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 10px;
+}
+.privacy {
+  align-self: end;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding-top: 35px;
+}
+.privacy svg {
+  width: 16px;
+}
+.portalLabel {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.portalLabel svg {
+  color: var(--primary);
+}
+.account .userName {
+  display: grid;
+  text-align: left;
+  gap: 2px;
+}
+.userName b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 610;
+}
+.userName small {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+@media (max-width: 830px) {
+  .accessGate {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .identityPanel {
+    min-height: 126px;
+    padding: 28px clamp(24px, 7vw, 80px);
+  }
+  .identityPanel .brand {
+    margin: 0;
+    font-size: 23px;
+  }
+  .identityPanel .brand strong {
+    font-size: 15px;
+  }
+  .identityPanel .brand img {
+    width: 36px;
+    height: 36px;
+  }
+  .product,
+  .footnote {
+    display: none;
+  }
+  .loginPanel {
+    padding: 42px 26px 28px;
+  }
+  .credential input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 500px) {
+  .identityPanel {
+    min-height: 99px;
+  }
+  .loginPanel {
+    padding: 35px 22px 24px;
+  }
+  .loginContent > p {
+    font-size: 14px;
+  }
+  .loginFields {
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .loginFields label {
+    font-size: 13px;
+  }
+  .privacy {
+    font-size: 11px;
+  }
+  .portalLabel {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .loginPanel {
+    padding-inline: 16px;
+  }
+  .loginContent h1 {
+    font-size: 26px;
+  }
+  .loginContent > p {
+    font-size: 13px;
+  }
+  .privacy {
+    font-size: 10px;
+  }
+}
+
+.privacy {
+  grid-row: 3;
+}
+.account {
+  position: relative;
+  padding-right: 36px;
+}
+.exit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 7px;
+  border-radius: 20px;
+}
+@media (max-width: 680px) {
+  .account {
+    padding: 0;
+  }
+  .exit svg {
+    display: none;
+  }
+}

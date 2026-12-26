@@ -1,0 +1,234 @@
+.review-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.review-metrics button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--pad);
+  text-align: left;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 560;
+  color: var(--muted);
+}
+.review-metrics b {
+  font-size: 25px;
+  color: var(--ink);
+}
+.review-metrics [aria-pressed='true'] {
+  background: #f2f0ff;
+  border-color: #ada5fc;
+  color: var(--dark);
+}
+.review-metrics button:hover {
+  border-color: #aca5e9;
+}
+.desk-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding: 16px var(--pad);
+  font-size: 13px;
+}
+.desk-row:hover {
+  background: #f8f8ff;
+}
+.desk-row strong,
+.desk-row svg {
+  color: var(--dark);
+}
+.desk-row .badge {
+  justify-self: start;
+}
+.desk-row small,
+.compare-effect small {
+  display: block;
+  margin-top: 4px;
+}
+.case-links,
+.study-heading,
+.review-control,
+.review-control h2,
+.study-heading h2,
+.case-links a,
+.compare-effect {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.case-links {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+}
+.case-links a {
+  justify-content: space-between;
+  background: var(--soft);
+  color: var(--dark);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 560;
+}
+.case-links a svg {
+  width: 14px;
+  height: 14px;
+}
+.case-links a:hover {
+  background: #dfdbff;
+}
+.review-control,
+.study-heading,
+.compare-effect {
+  justify-content: space-between;
+}
+.review-control {
+  margin-bottom: 20px;
+  padding: 15px var(--pad);
+}
+.review-control h2 {
+  font-size: 14px;
+}
+.review-control svg,
+.study-heading svg {
+  color: var(--primary);
+}
+.review-control p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+.comparison-info {
+  background: linear-gradient(115deg, #f1efff, #fff);
+  border-color: #dedcf8;
+}
+.comparison-info p,
+.study-card p,
+.study-card ol {
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 8px;
+}
+.compare-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 15px;
+  margin-top: 16px;
+  background: #f5f6fb;
+  border-radius: 11px;
+}
+.compare-stats b {
+  display: block;
+  font-size: 18px;
+  margin-top: 4px;
+}
+.compare-panel h3 {
+  margin: 23px 0 7px;
+}
+.queue-box .empty {
+  padding: 28px 15px 32px;
+  min-height: 0;
+}
+.compare-panel .review-standard {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+.compare-panel .manual-flag {
+  font-size: 12px;
+  color: #875006;
+  margin-top: 8px;
+}
+.compare-effect {
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  flex-wrap: nowrap;
+}
+.compare-effect b {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.compare-panel > small {
+  display: block;
+  margin-top: 12px;
+}
+.study-card ol {
+  margin: 16px 0;
+  padding-left: 22px;
+  color: var(--ink);
+}
+.study-card li {
+  padding: 4px 0 4px 4px;
+}
+.study-card li::marker {
+  color: var(--dark);
+  font-weight: 650;
+}
+.sus-import {
+  border: 1px dashed #ada5f3;
+  background: #f7f6ff;
+  border-radius: 14px;
+  text-align: center;
+  padding: 24px 15px;
+  margin-top: 18px;
+}
+.sus-import > svg.lucide {
+  display: block;
+  margin: 0 auto 14px;
+  width: 30px;
+  height: 30px;
+  color: var(--primary);
+}
+.sus-import .btn {
+  margin-top: 17px;
+}
+@media (max-width: 740px) {
+  .review-metrics {
+    gap: 7px;
+  }
+  .review-metrics button {
+    font-size: 12px;
+    padding: 11px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .review-metrics b {
+    font-size: 21px;
+  }
+  .desk-row {
+    grid-template-columns: 1.15fr 1fr auto;
+    gap: 10px;
+  }
+  .desk-row svg {
+    grid-row: 1/3;
+    grid-column: 3;
+  }
+  .review-control .btn {
+    font-size: 12px;
+  }
+  .compare-stats b {
+    font-size: 16px;
+  }
+  .study-heading .tools {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 390px) {
+  .review-metrics button {
+    font-size: 11px;
+    padding: 8px;
+  }
+  .desk-row {
+    padding: 14px 10px;
+    gap: 7px;
+    font-size: 12px;
+  }
+}

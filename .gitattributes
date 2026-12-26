@@ -1,0 +1,11 @@
+# Keep checksummed release files byte-identical on Windows and Linux.
+* -text
+*.pdf binary
+*.joblib binary
+*.cbm binary
+*.npz binary
+*.webm binary
+*.webp binary
+*.woff2 binary
+*.png binary
+*.zip binary

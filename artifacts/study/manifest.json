@@ -1,0 +1,46 @@
+{
+  "models": {
+    "cat": "CatBoost v1 / 39da00a8adb3",
+    "stack": "Stack v2 / 99fae4afad1a"
+  },
+  "rules": "R1 / 232b056e",
+  "partitions": {
+    "development": {
+      "rows": 1636,
+      "files": 279,
+      "classes": [
+        1288,
+        230,
+        118
+      ]
+    },
+    "evaluation": {
+      "rows": 474,
+      "files": 73,
+      "classes": [
+        357,
+        60,
+        57
+      ]
+    }
+  },
+  "sha256": {
+    "data/ctg.zip": "ba2853564e282779907242b7bd8a83265d9fc4e79bb008573967daa16677bb6c",
+    "artifacts/model.cbm": "c0b4e97b4bf6c7a3c99fe43e99b24117e5e399e6da93471a30b1b550bd2f86c8",
+    "artifacts/stack.joblib": "fe3db58115fb3d45997e53b699616dd22c73567e706c9ad74c1026868c1ba900",
+    "artifacts/report.json": "81e35a1eebbe40b0617145516d28b6d5b24588f42dae95b796c16bb7078d1315",
+    "artifacts/validation.json": "f7ffaa0689a5610d7532b7057e6d0e39f75afbc1e349dac60ca0efd27f9658af",
+    "artifacts/experiments.json": "158d597a7faa524b1455ea02545f88701fdf16eff435ac035a26e9aef8d88c39",
+    "artifacts/reference.csv": "f261a93a020fc7496fd7f139d3242aaa983ade5b47c7952af61445ca9a6d71dd",
+    "artifacts/examples.csv": "53fd579c297018164c4f768b054f145758a348fb0309d91d540655613f196f1d",
+    "rules.json": "b74fae67767f2e41fd506676050fca3be36cfa3fb319eefc6cf2760fca4ace46",
+    "rules.py": "5b2bc397a0984cf430cac29c944f251393f99182c7a495e00b864f9c894e68dc",
+    "app.py": "e6f53d062357d92c1142a052a65adbb0013b4a691e831b52108d7e6cc1432f99",
+    "ensemble.py": "2198e26cfe163989676baadc4267cdc551f126455d42ab61ab688bb1f0f289fa",
+    "explain.py": "fba8b2416438ebc4a4911ad5dc4b1f2ec303b5eccaf6a5f43a69839a68956dd8",
+    "study.py": "5b02da604ca2cbf3b5c0d8cd179d15a4c80116ffbacf9ba1054a44e32a519a82",
+    "artifacts/study/training-pipeline.joblib": "8b5091e2de53fdca76d4131688fc2db76e90c139f567e4bdf2316b53d8eb510b",
+    "access.py": "972cbca996193005dcc650d6c6af6f638d8e9c23902aa59791e77095ed916822",
+    "report_pdf.py": "62fcb4a2376a38b49cc53d45cd1aad329258e3170c52508dfb47c4ee34546f50"
+  }
+}

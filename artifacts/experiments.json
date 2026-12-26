@@ -1,0 +1,366 @@
+{
+  "cv": {
+    "Weighted vote": {
+      "macro_mean": 0.8260948163479358,
+      "macro_std": 0.0206584144589397,
+      "balanced_mean": 0.8209108695715104,
+      "balanced_std": 0.0323009503644162,
+      "pathological_mean": 0.7561407456034533,
+      "pathological_std": 0.1212770558874657,
+      "accuracy_mean": 0.9095061344503848,
+      "accuracy_std": 0.0225841051554663,
+      "auc_mean": 0.9682296021438488,
+      "auc_std": 0.0074789801932659
+    },
+    "CatBoost (fixed)": {
+      "macro_mean": 0.8242099053932216,
+      "macro_std": 0.0228447617548118,
+      "balanced_mean": 0.8065304898662063,
+      "balanced_std": 0.0377913873055961,
+      "pathological_mean": 0.7151096448162549,
+      "pathological_std": 0.1154538277168142,
+      "accuracy_mean": 0.9102041887408628,
+      "accuracy_std": 0.0243833473133421,
+      "auc_mean": 0.9682475498131792,
+      "auc_std": 0.0073327585278074
+    },
+    "Soft vote": {
+      "macro_mean": 0.8222337526913331,
+      "macro_std": 0.0281220625133676,
+      "balanced_mean": 0.8194936981257497,
+      "balanced_std": 0.0424800780395448,
+      "pathological_mean": 0.7543770771731181,
+      "pathological_std": 0.1429143580287477,
+      "accuracy_mean": 0.9073415045164478,
+      "accuracy_std": 0.0261983110343865,
+      "auc_mean": 0.9676916293194354,
+      "auc_std": 0.0077707395950535
+    },
+    "Stack": {
+      "macro_mean": 0.8200706661736761,
+      "macro_std": 0.0274027551499481,
+      "balanced_mean": 0.8157838643276608,
+      "balanced_std": 0.0227006993829987,
+      "pathological_mean": 0.80418995625429,
+      "pathological_std": 0.078852578543838,
+      "accuracy_mean": 0.9064601021739498,
+      "accuracy_std": 0.0218390095297068,
+      "auc_mean": 0.965161372680754,
+      "auc_std": 0.006559891000426
+    },
+    "XGBoost": {
+      "macro_mean": 0.8170000028382077,
+      "macro_std": 0.0341036432542287,
+      "balanced_mean": 0.8209098092057537,
+      "balanced_std": 0.047674741403181,
+      "pathological_mean": 0.7572161531829259,
+      "pathological_std": 0.151753502739059,
+      "accuracy_mean": 0.9040591561373502,
+      "accuracy_std": 0.0271723032145108,
+      "auc_mean": 0.963055029292618,
+      "auc_std": 0.0097312947300464
+    },
+    "LightGBM": {
+      "macro_mean": 0.8141691950084434,
+      "macro_std": 0.0275668792417008,
+      "balanced_mean": 0.811349455276762,
+      "balanced_std": 0.0424182311109918,
+      "pathological_mean": 0.7360344953346014,
+      "pathological_std": 0.1411334062803084,
+      "accuracy_mean": 0.9032451220119644,
+      "accuracy_std": 0.0235971354087527,
+      "auc_mean": 0.964010576815517,
+      "auc_std": 0.0099869659929015
+    },
+    "Random forest": {
+      "macro_mean": 0.805360446705886,
+      "macro_std": 0.0378131106307399,
+      "balanced_mean": 0.7873688208555546,
+      "balanced_std": 0.0403646240707047,
+      "pathological_mean": 0.7097323263777842,
+      "pathological_std": 0.0927949483119405,
+      "accuracy_mean": 0.9032996115434376,
+      "accuracy_std": 0.0220100811301088,
+      "auc_mean": 0.9674068558328628,
+      "auc_std": 0.0022289626144355
+    },
+    "RF without SMOTE": {
+      "macro_mean": 0.8052499320790255,
+      "macro_std": 0.0394166145100774,
+      "balanced_mean": 0.7871433548002301,
+      "balanced_std": 0.042346298387505,
+      "pathological_mean": 0.7097323263777842,
+      "pathological_std": 0.0927949483119405,
+      "accuracy_mean": 0.9032919964427568,
+      "accuracy_std": 0.0223685079422638,
+      "auc_mean": 0.9673662238222824,
+      "auc_std": 0.0022805288714637
+    },
+    "RF with SMOTE": {
+      "macro_mean": 0.8030711715164748,
+      "macro_std": 0.0241347280713859,
+      "balanced_mean": 0.8241979599246388,
+      "balanced_std": 0.0290675121515169,
+      "pathological_mean": 0.790258266143738,
+      "pathological_std": 0.0901421250710726,
+      "accuracy_mean": 0.8941605486826822,
+      "accuracy_std": 0.0235448199413442,
+      "auc_mean": 0.9650441745279068,
+      "auc_std": 0.0071474032588921
+    },
+    "AdaBoost": {
+      "macro_mean": 0.7785011934034296,
+      "macro_std": 0.0421750722671499,
+      "balanced_mean": 0.7663443656183112,
+      "balanced_std": 0.0520985036682044,
+      "pathological_mean": 0.6893527729618221,
+      "pathological_std": 0.1602751749190955,
+      "accuracy_mean": 0.8781910149699886,
+      "accuracy_std": 0.0301217552173905,
+      "auc_mean": 0.924318273251346,
+      "auc_std": 0.018135679728197
+    },
+    "Extra trees": {
+      "macro_mean": 0.7630065613144277,
+      "macro_std": 0.044242206071962,
+      "balanced_mean": 0.7291822779183684,
+      "balanced_std": 0.0415452485935241,
+      "pathological_mean": 0.5901596278902748,
+      "pathological_std": 0.1436025320870293,
+      "accuracy_mean": 0.8898212765573549,
+      "accuracy_std": 0.0261159011892058,
+      "auc_mean": 0.9596530532308596,
+      "auc_std": 0.0032772466039
+    },
+    "Decision tree": {
+      "macro_mean": 0.740562661982433,
+      "macro_std": 0.0634593308239327,
+      "balanced_mean": 0.7544288486505327,
+      "balanced_std": 0.0453143596765667,
+      "pathological_mean": 0.685899873008392,
+      "pathological_std": 0.0872981758521189,
+      "accuracy_mean": 0.865882018148807,
+      "accuracy_std": 0.0257977729208826,
+      "auc_mean": 0.8196756942815489,
+      "auc_std": 0.0289972719470727
+    },
+    "SVM": {
+      "macro_mean": 0.7290309000755101,
+      "macro_std": 0.0428448030765544,
+      "balanced_mean": 0.794827635062144,
+      "balanced_std": 0.0431949301656239,
+      "pathological_mean": 0.7213612041572453,
+      "pathological_std": 0.1044507503524801,
+      "accuracy_mean": 0.8430288796671547,
+      "accuracy_std": 0.0272377123479339,
+      "auc_mean": 0.9350924806669012,
+      "auc_std": 0.0106496498898338
+    },
+    "Logistic regression": {
+      "macro_mean": 0.7068886590347417,
+      "macro_std": 0.0266083597362929,
+      "balanced_mean": 0.7819941502114776,
+      "balanced_std": 0.0298402565071498,
+      "pathological_mean": 0.7325541958663203,
+      "pathological_std": 0.0686028292514959,
+      "accuracy_mean": 0.8350945994523368,
+      "accuracy_std": 0.0133217016303722,
+      "auc_mean": 0.944542572593141,
+      "auc_std": 0.0123789670354663
+    },
+    "KNN": {
+      "macro_mean": 0.6946051818923663,
+      "macro_std": 0.0545863742763587,
+      "balanced_mean": 0.6669062806563498,
+      "balanced_std": 0.0549197597365588,
+      "pathological_mean": 0.4624916913075272,
+      "pathological_std": 0.1695965162719116,
+      "accuracy_mean": 0.8643117346611696,
+      "accuracy_std": 0.0219416635676944,
+      "auc_mean": 0.8956443382948215,
+      "auc_std": 0.0150941637982863
+    },
+    "Gaussian NB": {
+      "macro_mean": 0.6176972297544102,
+      "macro_std": 0.0450902620059187,
+      "balanced_mean": 0.6961973585530324,
+      "balanced_std": 0.0422343775244598,
+      "pathological_mean": 0.4648778243476016,
+      "pathological_std": 0.1247849392977085,
+      "accuracy_mean": 0.7451257009850049,
+      "accuracy_std": 0.0658958836913275,
+      "auc_mean": 0.8796700036508794,
+      "auc_std": 0.0280116509839588
+    }
+  },
+  "ablation": [
+    {
+      "variant": "Tuned vote",
+      "macro": 0.8869496817,
+      "balanced": 0.859253526,
+      "pathological": 0.9473684211,
+      "threshold": null,
+      "brier": 0.1036599912
+    },
+    {
+      "variant": "No resampling",
+      "macro": 0.8788928184,
+      "balanced": 0.8444542729,
+      "pathological": 0.9473684211,
+      "threshold": null,
+      "brier": 0.1057155212
+    },
+    {
+      "variant": "No tuning",
+      "macro": 0.8852662967,
+      "balanced": 0.8546316772,
+      "pathological": 0.9473684211,
+      "threshold": null,
+      "brier": 0.1014039472
+    },
+    {
+      "variant": "Single tree",
+      "macro": 0.7205276128,
+      "balanced": 0.6955968352,
+      "pathological": 0.5789473684,
+      "threshold": null,
+      "brier": 0.2995780591
+    },
+    {
+      "variant": "Forest only",
+      "macro": 0.8958717928,
+      "balanced": 0.8835888741,
+      "pathological": 0.9649122807,
+      "threshold": null,
+      "brier": 0.1156485232
+    },
+    {
+      "variant": "CatBoost only",
+      "macro": 0.8631379556,
+      "balanced": 0.8265615018,
+      "pathological": 0.9298245614,
+      "threshold": null,
+      "brier": 0.1093099411
+    },
+    {
+      "variant": "LightGBM only",
+      "macro": 0.8667443064,
+      "balanced": 0.8321170573,
+      "pathological": 0.9298245614,
+      "threshold": null,
+      "brier": 0.1119963823
+    },
+    {
+      "variant": "Raw threshold",
+      "macro": 0.8583502084,
+      "balanced": 0.8505479385,
+      "pathological": 0.9824561404,
+      "threshold": 0.15,
+      "brier": 0.1036599912
+    },
+    {
+      "variant": "Platt",
+      "macro": 0.876135123,
+      "balanced": 0.8435205661,
+      "pathological": 0.9473684211,
+      "threshold": null,
+      "brier": 0.1120338438
+    },
+    {
+      "variant": "Platt threshold",
+      "macro": 0.8568292511,
+      "balanced": 0.841304241,
+      "pathological": 0.9824561404,
+      "threshold": 0.05,
+      "brier": 0.1120338438
+    },
+    {
+      "variant": "Isotonic",
+      "macro": 0.8802560437,
+      "balanced": 0.8573861123,
+      "pathological": 0.9473684211,
+      "threshold": null,
+      "brier": 0.1085400796
+    },
+    {
+      "variant": "Isotonic threshold",
+      "macro": 0.8350480056,
+      "balanced": 0.832947565,
+      "pathological": 0.9824561404,
+      "threshold": 0.15,
+      "brier": 0.1085400796
+    }
+  ],
+  "preprocessing": [
+    {
+      "variant": "None",
+      "macro": 0.8421849530248874,
+      "balanced": 0.8261407320555122,
+      "pathological": 0.806469298245614,
+      "brier": 0.13679398093167028
+    },
+    {
+      "variant": "Robust",
+      "macro": 0.8403846047212763,
+      "balanced": 0.8252516934079557,
+      "pathological": 0.8046418128654972,
+      "brier": 0.1372297434132248
+    },
+    {
+      "variant": "RFE",
+      "macro": 0.8321219767518734,
+      "balanced": 0.8279353240475472,
+      "pathological": 0.8061038011695906,
+      "brier": 0.12976841750260176
+    },
+    {
+      "variant": "SHAP",
+      "macro": 0.8302257264642378,
+      "balanced": 0.8208700824339811,
+      "pathological": 0.785453216374269,
+      "brier": 0.13157251442240478
+    },
+    {
+      "variant": "ADASYN",
+      "macro": 0.8279047403467198,
+      "balanced": 0.8578115955531281,
+      "pathological": 0.797514619883041,
+      "brier": 0.15851204267022884
+    },
+    {
+      "variant": "MI",
+      "macro": 0.827411855680714,
+      "balanced": 0.8188607321608335,
+      "pathological": 0.7525584795321638,
+      "brier": 0.15048411589286356
+    },
+    {
+      "variant": "Weighted",
+      "macro": 0.8247484431427686,
+      "balanced": 0.8004716943878648,
+      "pathological": 0.7278874269005847,
+      "brier": 0.14138469858804883
+    },
+    {
+      "variant": "Borderline",
+      "macro": 0.823680792076516,
+      "balanced": 0.8511120112555933,
+      "pathological": 0.827485380116959,
+      "brier": 0.15960060193541367
+    },
+    {
+      "variant": "SMOTE",
+      "macro": 0.8208639948616069,
+      "balanced": 0.847055293951566,
+      "pathological": 0.8183479532163743,
+      "brier": 0.1550575649947964
+    },
+    {
+      "variant": "SMOTE-Tomek",
+      "macro": 0.8109942008383827,
+      "balanced": 0.8383961256872458,
+      "pathological": 0.7991593567251463,
+      "brier": 0.1578429727871925
+    }
+  ]
+}

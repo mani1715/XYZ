@@ -1,0 +1,228 @@
+.access-ui .stat[aria-pressed='true'] {
+  border-color: #aaa3fa;
+}
+.access-filters,
+.access-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.access-filters .searchBox {
+  margin-right: auto;
+}
+.access-table {
+  table-layout: fixed;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.access-table th:first-child {
+  width: 27%;
+}
+.access-table th:nth-child(2) {
+  width: 15%;
+}
+.access-table th:nth-child(3) {
+  width: 20%;
+}
+.access-table th:last-child {
+  width: 148px;
+}
+.access-table td:last-child button {
+  margin-left: auto;
+  min-height: 36px;
+}
+.access-log th:first-child {
+  width: 24%;
+}
+.access-log th:nth-child(2) {
+  width: 30%;
+}
+.access-log th:nth-child(3),
+.access-log th:last-child {
+  width: 23%;
+}
+.access-name,
+.access-icon {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.access-icon svg {
+  color: var(--muted);
+}
+.access-name small {
+  color: var(--dark);
+  font-weight: 600;
+}
+.access-status {
+  white-space: nowrap;
+}
+.access-status.active {
+  --tone: #08735e;
+  --tint: #e2f8f1;
+  --color: #15b694;
+}
+.access-status.pending {
+  --tone: #885007;
+  --tint: #fff4d9;
+  --color: #e5a127;
+}
+.access-status.disabled {
+  --tone: #53607b;
+  --tint: #edf0f6;
+  --color: #78829a;
+}
+.access-caption {
+  display: none;
+}
+.access-person {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.access-person strong {
+  margin-right: auto;
+}
+.access-actions {
+  display: grid;
+  margin: 12px 0 18px;
+}
+.access-actions button {
+  text-align: left;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 4px;
+  font-size: 13px;
+  font-weight: 540;
+}
+.access-actions button:hover {
+  background: var(--bg);
+}
+.access-actions button svg:last-child {
+  margin-left: auto;
+}
+.access-form,
+.access-role,
+.access-secret {
+  display: grid;
+  gap: 14px;
+}
+.access-form {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.access-form .actions {
+  margin-top: 6px;
+}
+.access-form .error {
+  margin: 0;
+}
+.access-role {
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 540;
+}
+.access-role select {
+  width: 100%;
+  field-sizing: fixed;
+}
+.access-secret {
+  padding: 17px;
+  margin: 16px 0;
+  border: 1px solid #dcd6ff;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.access-secret code {
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.inside:has(.access-secret) p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 950px) {
+  .access-table {
+    display: block;
+  }
+  .access-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  .access-table tbody {
+    display: block;
+  }
+  .access-table tr {
+    border-top: 1px solid var(--line);
+    padding: var(--pad);
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .access-table tbody tr td {
+    padding: 0;
+    border: 0;
+  }
+  .access-table td:first-child {
+    grid-column: 1/-1;
+  }
+  .access-table td:nth-child(3) {
+    justify-self: end;
+  }
+  .access-table td:nth-child(4) {
+    font-size: 12px;
+  }
+  .access-table td:last-child:empty {
+    display: none;
+  }
+  .access-caption {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+  .access-log tr {
+    grid-template-columns: 1fr 1fr;
+  }
+  .access-log td:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .access-log td:nth-child(3) {
+    justify-self: start;
+  }
+  .access-log td:first-child {
+    color: var(--muted);
+    font-size: 12px;
+  }
+}
+@media (max-width: 680px) {
+  .access-filters .searchBox {
+    min-width: 100%;
+  }
+  .access-filters .select {
+    flex: auto;
+    min-width: 100px;
+  }
+  .access-filters .select select {
+    field-sizing: fixed;
+  }
+  .access-table td:last-child button {
+    padding: 0 10px;
+  }
+  .access-form .actions {
+    align-items: stretch;
+  }
+  .access-form .actions button {
+    flex: auto;
+  }
+}

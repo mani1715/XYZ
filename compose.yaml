@@ -1,0 +1,14 @@
+services:
+  bondam:
+    build: .
+    environment:
+      MPLCONFIGDIR: /tmp/matplotlib
+    ports:
+      - "127.0.0.1:5080:8080"
+    volumes:
+      - records:/state
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  records:

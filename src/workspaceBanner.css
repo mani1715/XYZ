@@ -1,0 +1,232 @@
+.workspace-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #251d56, #443779 48%, #766580);
+  box-shadow: 0 5px 14px #25145b0c;
+  margin-bottom: var(--gap);
+  color: white;
+  container-type: inline-size;
+}
+.workspace-banner.admin {
+  background: linear-gradient(115deg, #192453, #2d3c76 46%, #6486a7);
+}
+.workspace-banner .banner-sky {
+  width: 52%;
+  left: auto;
+  mask-image: linear-gradient(90deg, transparent, #0002 12%, black 45%);
+}
+.workspace-banner .banner-sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #241b4955, transparent 50%, #16143418);
+}
+.workspace-banner .doctor-scene :is(img, video) {
+  object-position: 48% 33%;
+}
+.workspace-banner .admin-scene :is(img, video) {
+  object-position: 43% 100%;
+}
+.workspace-banner .heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 0;
+  gap: 19px;
+  padding: 24px clamp(22px, 3cqw, 44px);
+  min-height: clamp(180px, 18cqw, 206px);
+}
+.workspace-banner .heading > div:first-child {
+  max-width: 59%;
+}
+.workspace-banner .heading h1 {
+  font-size: clamp(27px, 3.1cqw, 34px);
+  letter-spacing: -0.04em;
+}
+.workspace-banner .heading p {
+  margin-top: 5px;
+  color: #f0edff;
+  font-size: 14px;
+  text-wrap: pretty;
+}
+.workspace-banner .heading .tools {
+  margin: 0;
+}
+.workspace-banner .heading .btn,
+.workspace-banner .heading select {
+  background: #1d155c5e;
+  color: white;
+  border-color: #e0daff73;
+  box-shadow: none;
+  min-height: 41px;
+}
+.workspace-banner .heading select option {
+  background: white;
+  color: var(--ink);
+}
+.workspace-banner .heading .select svg {
+  color: #eeeaff;
+}
+.workspace-banner .heading .btn:hover:not(:disabled),
+.workspace-banner .heading select:hover {
+  background: #1916519c;
+}
+.workspace-banner .heading .primary {
+  color: #372396;
+  background: white;
+  box-shadow: 0 4px 15px #1c0c5729;
+  border-color: white;
+}
+.workspace-banner .heading .primary:hover:not(:disabled) {
+  background: #ede9ff;
+}
+.workspace-banner :is(select, button, a):focus-visible {
+  outline: 3px solid #ffe1a4;
+  outline-offset: 3px;
+}
+.workspace-banner .animation-switch {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #fcfbff66;
+  background: #17173297;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: white;
+  backdrop-filter: blur(12px);
+}
+.workspace-banner .animation-switch:hover {
+  background: #1e155bb5;
+}
+.workspace-banner .animation-switch svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+@container (max-width:720px) {
+  .workspace-banner .heading {
+    padding: 20px;
+    min-height: 174px;
+    gap: 15px;
+  }
+  .workspace-banner .heading p {
+    font-size: 13px;
+  }
+  .workspace-banner .heading > div:first-child {
+    max-width: 58%;
+  }
+  .workspace-banner .animation-switch {
+    right: 10px;
+    top: 10px;
+    width: 32px;
+    height: 32px;
+  }
+}
+@container (max-width:570px) {
+  .workspace-banner .heading {
+    padding: 16px;
+    gap: 14px;
+  }
+  .workspace-banner .heading h1 {
+    font-size: 23px;
+  }
+  .workspace-banner .heading > div:first-child {
+    max-width: 57%;
+    min-height: 95px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .workspace-banner .heading p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .workspace-banner .heading .tools {
+    gap: 8px;
+  }
+  .workspace-banner .heading .btn,
+  .workspace-banner .heading select {
+    min-height: 38px;
+    font-size: 12px;
+  }
+  .workspace-banner .heading .btn {
+    padding: 0 12px;
+    gap: 5px;
+  }
+  .workspace-banner .heading .select.withIcon select {
+    padding-inline: 32px 27px;
+  }
+  .workspace-banner .heading .select > svg:first-child {
+    left: 10px;
+    width: 15px;
+  }
+  .workspace-banner .animation-switch {
+    top: auto;
+    bottom: 18px;
+    right: 14px;
+  }
+}
+@container (max-width:365px) {
+  .workspace-banner .heading {
+    padding: 14px 12px;
+  }
+  .workspace-banner .heading h1 {
+    font-size: 21px;
+  }
+  .workspace-banner .heading p {
+    font-size: 11.5px;
+  }
+  .workspace-banner .heading .tools {
+    gap: 6px;
+  }
+  .workspace-banner .heading .btn,
+  .workspace-banner .heading select {
+    font-size: 11.5px;
+  }
+  .workspace-banner .heading .btn {
+    padding: 0 8px;
+  }
+  .workspace-banner .heading .btn svg {
+    width: 14px;
+  }
+  .workspace-banner .heading .select.withIcon select {
+    padding-inline: 9px 24px;
+  }
+  .workspace-banner .heading .select svg:first-child {
+    display: none;
+  }
+  .workspace-banner .heading .select svg:last-child {
+    right: 6px;
+  }
+  .workspace-banner .animation-switch {
+    bottom: 17px;
+    right: 9px;
+  }
+}
+
+@container (max-width: 720px) {
+  .workspace-banner .banner-sky {
+    width: 48%;
+  }
+}
+@container (max-width: 570px) {
+  .workspace-banner .banner-sky {
+    height: 86%;
+    width: 50%;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, black 48%), linear-gradient(0deg, transparent 0%, black 30%);
+    mask-composite: intersect;
+  }
+  .workspace-banner .doctor-scene :is(img, video) {
+    object-position: 32% 34%;
+  }
+  .workspace-banner .admin-scene :is(img, video) {
+    object-position: 77% 100%;
+  }
+}

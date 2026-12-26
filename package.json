@@ -1,0 +1,31 @@
+{
+  "name": "fetal-health-risk-assessment",
+  "version": "1.0.0",
+  "description": "An educational CTG classifier and local review workspace. Use public examples and simulated inputs only. This system has no clinical validation and must not guide care.",
+  "scripts": {
+    "test": "python -m pytest -q",
+    "build": "tsc --noEmit && esbuild src/main.tsx --bundle --minify --target=es2022 --outfile=static/app.js --loader:.woff2=file --asset-names=[name] && esbuild src/nursery.ts --bundle --minify --format=esm --target=es2022 --outfile=static/nursery.js",
+    "test:ui": "python smoke.py && python check_ui.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "d3-shape": "^3.2.1",
+    "lucide-react": "^1.96.0",
+    "papaparse": "^5.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/d3-shape": "^3.2.0",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.180.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}
