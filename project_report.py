@@ -195,7 +195,7 @@ c.showPage()
 heading(8,"Presentation   /   Evidence","A five-minute demonstration","Use the same public examples for each rehearsal. Prepare the two sample PDFs as an offline backup and sign in before the session.")
 for j,(time,title,detail) in enumerate([
  ("0:00","Frame the task","Introduce the three segment labels, 21 inputs and recording-separated evaluation. Explain why class imbalance makes macro-F1 useful."),
- ("0:45","Show an explanation","Open CTG-0021 in the review desk. Select Overview, switch languages and show how the largest index effects differ from raw class SHAP."),
+ ("0:45","Show an explanation","Find CTG-0021 using Search records. Switch languages on Overview and show how the largest index effects differ from raw class SHAP."),
  ("1:50","Demonstrate a failure","Compare the same inputs for CTG-0598. Both predictions miss the reference. Explain why independent review remains necessary."),
  ("2:45","Complete the workflow","Use CTG-0598 as a template. Save a simulated assessment with Stack selected. Find it under Low confidence. Inspect the PDF, mark it reviewed and reopen it."),
  ("4:00","Close with evidence","Show Model results. Compare holdout macro-F1 against forest with SMOTE. Explain the difference between prototype tests and external validation.")]):

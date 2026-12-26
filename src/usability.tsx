@@ -60,56 +60,37 @@ export function Usability() {
     <>
       <Title
         title="Usability study"
-        sub="Score anonymous System Usability Scale (SUS) responses after a supervised demo."
+        sub="Anonymous System Usability Scale (SUS) responses"
       >
         <button className="btn" onClick={() => csv(columns.join(',') + '\r\n', 'SUS-template')}>
           <Download /> Blank template
         </button>
       </Title>
-      <div className="pair">
-        <section className="box pad study-card">
-          <h2>Session tasks</h2>
-          <ol>
-            <li>Sign in to a temporary doctor account.</li>
-            <li>Create a simulated profile, import a CTG row and correct a validation error.</li>
-            <li>Explain the class, confidence, index and limitations.</li>
-            <li>Compare the models and inspect a SHAP explanation.</li>
-            <li>Save, reopen and export a report. Remove test records and sign out.</li>
-          </ol>
-          <p>
-            Record time, assistance and errors separately. Follow your approved study protocol and administer
-            the original ten SUS questions in order. Use a separate file for each participant group.
-          </p>
-        </section>
-        <section className="box pad study-card">
-          <h2>Calculate SUS scores</h2>
-          <p>
-            Enter one anonymous response per row with ten integers from 1 to 5. Do not include names or
-            identifiers.
-          </p>
-          <div className="sus-import">
-            <FileUp />
-            <b>Q1 to Q10 · CSV</b>
-            <p>The file stays in this browser tab. Only aggregate results can be exported.</p>
-            <input
-              hidden
-              ref={input}
-              type="file"
-              accept=".csv,text/csv"
-              aria-label="Anonymous responses"
-              onChange={(e) => {
-                const f = e.target.files?.[0]
-                e.target.value = ''
-                if (f) void load(f)
-              }}
-            />
-            <button className="btn primary" disabled={busy} onClick={() => input.current?.click()}>
-              {busy ? 'Reading file…' : 'Select CSV'}
-            </button>
-          </div>
-          {error ? <ErrorLine error={error} /> : !summary && <p>No survey results loaded.</p>}
-        </section>
-      </div>
+      <section className="box pad study-card">
+        <h2>Calculate SUS scores</h2>
+        <p>One response per row, with ten ratings from 1 to 5. No names or identifiers.</p>
+        <div className="sus-import">
+          <FileUp />
+          <b>Q1 to Q10 · CSV</b>
+          <p>The file stays in this browser tab. Only aggregate results can be exported.</p>
+          <input
+            hidden
+            ref={input}
+            type="file"
+            accept=".csv,text/csv"
+            aria-label="Anonymous responses"
+            onChange={(e) => {
+              const f = e.target.files?.[0]
+              e.target.value = ''
+              if (f) void load(f)
+            }}
+          />
+          <button className="btn primary" disabled={busy} onClick={() => input.current?.click()}>
+            {busy ? 'Reading file…' : 'Select CSV'}
+          </button>
+        </div>
+        {error && <ErrorLine error={error} />}
+      </section>
       {summary && (
         <section className="box pad section study-card" aria-label="SUS summary">
           <div className="study-heading">
@@ -143,14 +124,6 @@ export function Usability() {
           </p>
         </section>
       )}
-      <section className="box pad section study-card">
-        <h2>Scoring method</h2>
-        <p>
-          For odd-numbered questions subtract 1 from each answer. For even-numbered questions subtract the
-          answer from 5. Multiply the sum by 2.5. An invalid response stops the calculation so you can check
-          the source sheet.
-        </p>
-      </section>
     </>
   )
 }

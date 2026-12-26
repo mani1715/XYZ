@@ -127,7 +127,7 @@ th button,
 .brand,
 .caseId,
 .confidence,
-.help,
+.passwordAction,
 .note,
 .error,
 .searchBox,
@@ -136,7 +136,6 @@ th button,
 .notice > div,
 nav a,
 .actions,
-.prose .line,
 .loading,
 .toast,
 .badge,
@@ -254,7 +253,7 @@ input {
   flex: none;
 }
 .iconBtn:hover,
-.help:hover,
+.passwordAction:hover,
 nav a:hover,
 .account:hover,
 .finder a:hover {
@@ -466,7 +465,7 @@ nav .kicker {
   margin: 32px 0 12px;
 }
 nav a,
-.help {
+.passwordAction {
   font-size: 14px;
   font-weight: 530;
   color: #546079;
@@ -477,7 +476,7 @@ nav a,
   margin: 4px 0;
 }
 nav a svg,
-.help svg {
+.passwordAction svg {
   width: 19px !important;
   height: 19px !important;
 }
@@ -493,7 +492,7 @@ nav a[aria-current] svg {
   margin-top: auto;
   padding-top: 36px;
 }
-.help {
+.passwordAction {
   width: 100%;
   font-size: 13px;
 }
@@ -1023,10 +1022,6 @@ body:has(dialog[open]) {
 .prose h3 {
   margin-top: 20px;
 }
-.prose .line {
-  font-size: 13px;
-  margin-top: 8px;
-}
 .toast {
   position: fixed;
   bottom: 24px;
@@ -1090,7 +1085,7 @@ body:has(dialog[open]) {
     display: none;
   }
   .compact nav a,
-  .compact .help,
+  .compact .passwordAction,
   .compact .brandLine {
     padding: 0;
     justify-content: center;

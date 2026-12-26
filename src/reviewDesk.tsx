@@ -1,13 +1,5 @@
 import { useEffect, useState } from 'react'
-import {
-  ArrowRight,
-  ArrowLeftRight,
-  CheckCheck,
-  FolderCheck,
-  ClipboardList,
-  Undo2,
-  Download,
-} from 'lucide-react'
+import { ArrowRight, CheckCheck, FolderCheck, ClipboardList, Undo2 } from 'lucide-react'
 import {
   api,
   useApp,
@@ -15,7 +7,6 @@ import {
   pct,
   models,
   labels,
-  csv,
   Loading,
   ErrorLine,
   errorText,
@@ -30,19 +21,6 @@ import {
 } from './common'
 import './reviewDesk.css'
 
-// Public examples selected by evidence.packets(). No patient identifiers.
-const examples = [
-  'CTG-0598',
-  'CTG-0698',
-  'CTG-1728',
-  'CTG-0596',
-  'CTG-1337',
-  'CTG-1603',
-  'CTG-0013',
-  'CTG-0021',
-  'CTG-0056',
-]
-
 export function ReviewDesk() {
   const { data, model } = useApp()
   const [filter, choose] = useState('pending')
@@ -52,15 +30,6 @@ export function ReviewDesk() {
   const flagged = pending.filter(([, r]) => r.uncertain)
   const reviewed = saved.filter(([, r]) => r.reviewed)
   const shown = filter === 'flagged' ? flagged : filter === 'reviewed' ? reviewed : pending
-  function worksheet() {
-    const lines = examples.flatMap((id) => [models.cat, models.stack].map((m) => [id, m, '', '', '', '', '']))
-    csv(
-      [['case', 'model', 'plausibility', 'concerns', 'revision', 'reviewer_code', 'date'], ...lines]
-        .map((row) => row.join(','))
-        .join('\r\n'),
-      'Fetal-Health-Risk-Assessment-guide-worksheet',
-    )
-  }
   return (
     <>
       <Title
@@ -100,11 +69,7 @@ export function ReviewDesk() {
                 ? 'Reviewed assessments'
                 : 'Pending assessments'}
           </h2>
-          <p className="subtitle">
-            {filter === 'reviewed'
-              ? 'Open a case to return it to the queue.'
-              : 'Lowest confidence first. Open a record to inspect the inputs and explanation before marking it reviewed.'}
-          </p>
+          {shown.length > 0 && filter !== 'reviewed' && <p className="subtitle">Lowest confidence first</p>}
         </div>
         {shown.length ? (
           <>
@@ -148,32 +113,11 @@ export function ReviewDesk() {
             }
             text={
               !saved.length
-                ? 'Save a simulated assessment to add it here. The public examples below stay separate.'
+                ? 'This queue contains only your saved assessments.'
                 : 'Review status is specific to the model and saved revision.'
             }
           />
         )}
-      </section>
-      <section className="box pad section">
-        <div className="study-heading">
-          <h2>
-            <ClipboardList /> Guide review cases
-          </h2>
-          <button className="btn" onClick={worksheet}>
-            <Download /> Review worksheet
-          </button>
-        </div>
-        <p className="subtitle">
-          These nine public examples include errors and low-confidence predictions. Compare both models and
-          record feedback in the worksheet. They are a selected sample and cannot estimate overall accuracy.
-        </p>
-        <div className="case-links">
-          {examples.map((id) => (
-            <a href={'#reviews/' + id} key={id}>
-              {id} <ArrowLeftRight />
-            </a>
-          ))}
-        </div>
       </section>
     </>
   )

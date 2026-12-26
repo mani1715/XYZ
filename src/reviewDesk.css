@@ -51,38 +51,15 @@
   display: block;
   margin-top: 4px;
 }
-.case-links,
 .study-heading,
 .review-control,
 .review-control h2,
 .study-heading h2,
-.case-links a,
 .compare-effect {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-}
-.case-links {
-  margin-top: 18px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-}
-.case-links a {
-  justify-content: space-between;
-  background: var(--soft);
-  color: var(--dark);
-  padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 560;
-}
-.case-links a svg {
-  width: 14px;
-  height: 14px;
-}
-.case-links a:hover {
-  background: #dfdbff;
 }
 .review-control,
 .study-heading,
@@ -109,8 +86,7 @@
   border-color: #dedcf8;
 }
 .comparison-info p,
-.study-card p,
-.study-card ol {
+.study-card p {
   font-size: 13px;
   line-height: 1.65;
   margin-top: 8px;
@@ -159,18 +135,6 @@
 .compare-panel > small {
   display: block;
   margin-top: 12px;
-}
-.study-card ol {
-  margin: 16px 0;
-  padding-left: 22px;
-  color: var(--ink);
-}
-.study-card li {
-  padding: 4px 0 4px 4px;
-}
-.study-card li::marker {
-  color: var(--dark);
-  font-weight: 650;
 }
 .sus-import {
   border: 1px dashed #ada5f3;

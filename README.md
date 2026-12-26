@@ -9,7 +9,7 @@
 Start with the [eight-page project report](Project-Report.pdf) and [viva and demonstration guide](VIVA.md). Run `python project_report.py` to rebuild the report from the bundled study. Its comments about the published models and sample cases apply to this release.
 
 - **Doctor / Review desk** lists the current doctor's saved cases with pending reviews ordered by confidence. Low confidence filters pending cases. Each model has independent review status. An input save starts another revision and clears both acknowledgments. A review records a workflow check only. Older records without events start at revision zero.
-- **Compare models** runs CatBoost and Stack on the same values and displays the two independent SHAP estimates. Opening one of the nine public examples from the desk starts on this tab. A CSV worksheet gives a blank row for each model and example.
+- **Compare models** runs CatBoost and Stack on the same values and displays the two independent SHAP estimates. Find a public case by ID in **Search records** and select **Compare models**. The [review worksheet](artifacts/study/review-cases.csv) is available separately.
 - **Admin / Usability study** processes anonymous Q1 to Q10 responses within the browser tab. Download a blank template, import one group of responses and export only the resulting aggregate summary. The [review protocol](REVIEW.md) describes participant and reporting requirements.
 
 ## Docker deployment
@@ -79,10 +79,10 @@ Session checks use the database on every protected request. Sessions expire afte
 ## Doctor workspace guide
 
 - **Dashboard** shows UCI demo assessments by default. Signed-in users can switch between the demo dataset and **My cases**. The two populations are separate. Points on the chart summarize consecutive groups in record order. Hover or focus the plot and press the arrow keys for group details. This is not a time series.
-- **Assessments** searches and sorts the current dataset. Select a row for probabilities, SHAP contributions, input values and a PDF. The table export includes predictions. For input, download the separate CSV template under **Feature guide** or **Import CSV**. Supply exactly one row and the 21 unique codes. Columns can be reordered.
+- **Assessments** searches and sorts the current dataset. Select a row for probabilities, SHAP contributions, input values and a PDF. The table export includes predictions. For input, download the separate CSV template under **New assessment → Import CSV**. Supply exactly one row and the 21 unique codes. Columns can be reordered.
 - **Patients** creates simulated profiles with generated IDs. You can link a new or edited assessment. Optional age and gestation at enrollment never enter the model. Removing a profile unlinks its saved assessments. Deleting an assessment removes that record permanently.
 - **New assessment** groups the numeric inputs into three steps. Complete them manually, load an example or import a CSV. A draft is retained for the current form in the tab. Run the assessment, review the result and save it after signing in. A PDF for a preview has no saved ID.
-- Use **Ctrl / Cmd + K** to find records across both sets and **Alt + N** to start an assessment. The help dialog lists the shortcuts. Signing out clears the current draft. Do not put real personal data in the app, files or downloads.
+- Use **Ctrl / Cmd + K** to find records across both sets and **Alt + N** to start an assessment. Signing out clears the current draft. Do not put real personal data in the app, files or downloads.
 
 ## Frontend and browser checks
 

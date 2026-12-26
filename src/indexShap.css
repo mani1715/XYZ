@@ -258,26 +258,26 @@
 .explanation-region:focus {
   outline: none;
 }
-.index .band-guide {
+.index .index-bands {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
   margin: 14px 0 10px;
 }
-.band-guide span {
+.index-bands span {
   padding: 5px 7px;
   border: 1px solid var(--line);
   background: white;
   border-radius: 7px;
   font-size: 11px;
 }
-.band-guide .selected {
+.index-bands .selected {
   color: #4431b4;
   border-color: #afa5f8;
   background: #f0eeff;
   font-weight: 620;
 }
-.index .band-guide b {
+.index .index-bands b {
   font-weight: 570;
   color: inherit;
   margin: 0 0 0 3px;

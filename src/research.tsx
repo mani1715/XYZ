@@ -1,97 +1,8 @@
 import { useState } from 'react'
-import { Activity, ChartNoAxesCombined, Crosshair, Download, Search, Info, Target } from 'lucide-react'
-import { useApp, Title, models, labels, Select, pct, Progress, csv, Empty, type Scores } from './common'
+import { Activity, ChartNoAxesCombined, Crosshair, Download, Info, Target } from 'lucide-react'
+import { useApp, Title, models, labels, Select, pct, Progress, csv, type Scores } from './common'
 import { Bars, Tabs } from './assessment'
-import { descriptions, groups, limits } from './features'
 
-export function Guide() {
-  const { data } = useApp()
-  const [q, set] = useState(''),
-    [tab, choose] = useState(0)
-  const visible = data.keys
-    .map((_, i) => i)
-    .filter(
-      (i) =>
-        (!tab || (i >= groups[tab - 1].start && i < groups[tab - 1].end)) &&
-        [data.keys[i], data.names[i], descriptions[i]]
-          .join(' ')
-          .toLowerCase()
-          .includes(q.trim().toLowerCase()),
-    )
-  return (
-    <>
-      <Title title="Feature guide" sub="The 21 numeric inputs shared by both models.">
-        <button
-          className="btn"
-          onClick={() =>
-            csv(
-              data.keys.join(',') + '\r\n' + Object.values(data.rows)[0].values.join(','),
-              'Fetal-Health-Risk-Assessment-example',
-            )
-          }
-        >
-          <Download />
-          CSV template
-        </button>
-      </Title>
-      <div className="box pad line filters">
-        <div className="searchBox">
-          <Search />
-          <input
-            type="search"
-            placeholder="Search features or codes"
-            aria-label="Search features"
-            value={q}
-            onChange={(e) => set(e.target.value)}
-          />
-        </div>
-        <Select label="Feature group" value={tab} change={(v) => choose(+v)}>
-          <option value="0">All features</option>
-          {groups.map((g, i) => (
-            <option key={i} value={i + 1}>
-              {g.name}
-            </option>
-          ))}
-        </Select>
-        <small>{visible.length} of 21 features</small>
-      </div>
-      <p className="note">
-        <Info />
-        The numeric ranges below are software input limits. They have no clinical interpretation.
-      </p>
-      <div className="guide">
-        {visible.map((i) => {
-          const { min, max, decimal } = limits(i)
-          return (
-            <section key={i} className="box">
-              <div className="line">
-                <span>{data.keys[i]}</span>
-                <small>
-                  {decimal ? 'Number' : 'Whole number'} · {min} to {max}
-                </small>
-              </div>
-              <h3>{data.names[i]}</h3>
-              <p>{descriptions[i]}</p>
-            </section>
-          )
-        })}
-      </div>
-      {!visible.length && (
-        <Empty title="No matching features" text="Try a different name or code.">
-          <button
-            className="btn"
-            onClick={() => {
-              set('')
-              choose(0)
-            }}
-          >
-            Clear filters
-          </button>
-        </Empty>
-      )}
-    </>
-  )
-}
 function Classes({ value, change }: { value: number; change: (v: number) => void }) {
   return (
     <Select label="Explanation class" value={value} change={(v) => change(+v)}>
@@ -435,7 +346,12 @@ export function Research() {
     <>
       <Title
         title="Model results"
-        sub={`UCI Cardiotocography · ${report.development.toLocaleString()} development segments · ${report.test} held-out segments from ${report.test_groups} recordings`}
+        sub={
+          <>
+            {report.development.toLocaleString()} development segments · {report.test} held-out segments
+            from {report.test_groups} recordings
+          </>
+        }
       >
         <button
           className="btn"
@@ -492,6 +408,12 @@ export function Research() {
           </div>
         </section>
       )}
+      <p className="subtitle section">
+        <a href="https://doi.org/10.24432/C51S4N" target="_blank" rel="noreferrer">
+          UCI Cardiotocography
+        </a>{' '}
+        · Campos &amp; Bernardes · CC BY 4.0
+      </p>
     </>
   )
 }

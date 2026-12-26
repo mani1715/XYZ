@@ -53,8 +53,7 @@
 .footnote,
 .privacy,
 .roles button,
-.credential,
-.accessHelp summary {
+.credential {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -152,35 +151,6 @@
 }
 .loginFields .link {
   justify-self: center;
-}
-.accessHelp {
-  margin-top: 23px;
-  text-align: center;
-  color: var(--muted);
-}
-.accessHelp summary {
-  justify-content: center;
-  list-style: none;
-  font-size: 13px;
-  font-weight: 550;
-  gap: 5px;
-}
-.accessHelp summary::-webkit-details-marker {
-  display: none;
-}
-.accessHelp summary:hover {
-  color: var(--primary);
-}
-.accessHelp summary svg {
-  width: 15px;
-}
-.accessHelp[open] summary svg {
-  transform: rotate(180deg);
-}
-.accessHelp p {
-  font-size: 13px;
-  line-height: 1.65;
-  margin-top: 10px;
 }
 .privacy {
   align-self: end;

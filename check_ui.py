@@ -45,12 +45,22 @@ with workspace() as (browser, url, credentials):
     check("first password change")
     activate(p)
     expect(p.get_by_role("button", name="Sign out doctor", exact=True)).to_be_visible()
-    for route in ["dashboard", "cases", "CTG-0021", "model", "features", "new", "patients"]:
+    for route in ["dashboard", "cases", "CTG-0021", "model", "new", "patients"]:
         p.goto(url + "#" + route)
         p.wait_for_selector("main h1")
         if route == "CTG-0021":
             p.wait_for_selector("#pdf")
         check(route)
+        if route == "dashboard":
+            p.locator(".searchLaunch").click()
+            search = p.get_by_role("textbox", name="Search by ID")
+            expect(search).to_be_focused()
+            search.fill("ctg-0598")
+            expect(p.locator(".finder a")).to_have_count(1)
+            check("Record search")
+            p.locator(".finder a").click()
+            expect(p.locator("h1")).to_have_text("CTG-0598")
+            expect(p).to_have_title("Fetal Health Risk Assessment · CTG-0598")
         if route == "CTG-0021":
             p.locator(".language").click()
             expect(p.locator(".why")).to_have_attribute("lang","te")
@@ -67,7 +77,7 @@ with workspace() as (browser, url, credentials):
             p.wait_for_selector(".comparison-info")
             check("Model comparison")
             p.goto(url+"#reviews")
-            p.wait_for_selector(".case-links")
+            p.wait_for_selector(".queue-box")
             check("Review desk")
         if route == "model":
             p.get_by_role("button",name="Validation",exact=True).click()

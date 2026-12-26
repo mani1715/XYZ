@@ -6,7 +6,7 @@
 
 1. Open the project folder in PowerShell. With Docker Desktop running, execute `docker compose up -d --build --wait`. Open `http://127.0.0.1:5080`. Keep the local SQLite volume intact between rehearsals.
 2. Use the assigned role accounts. On a new installation, follow the [account setup](README.md) section first. Sign in before screen sharing. The ZIP contains neither live credentials nor the working database.
-3. Start with Doctor → Review desk. The public examples work even when the private workspace is empty. Use the demo cases below with **New assessment → Import CSV**. Each file contains one public UCI record and the 21 input columns only.
+3. Start with Doctor → Assessments → UCI dataset. The public examples work even when the private workspace is empty. Use the demo cases below with **New assessment → Import CSV**. Each file contains one public UCI record and the 21 input columns only.
 4. Keep [CatBoost](artifacts/sample.pdf) and [Stack](artifacts/stack-report.pdf) reports available offline. The [project report](Project-Report.pdf) has a timed walkthrough on page 8.
 
 ## Public cases for rehearsal
@@ -18,7 +18,7 @@
 |[CTG-0598](demo-inputs/CTG-0598.csv)|Compare models|Both predict Suspect. The UCI reference is Pathological. Only Stack falls below the confidence cutoff.|
 |[CTG-0698](demo-inputs/CTG-0698.csv)|Compare models|CatBoost predicts Suspect and Stack predicts Normal. Neither matches the Pathological reference.|
 
-Importing a CSV creates a new simulated input. A new assessment has no reference label. Open the original public example through Review desk to demonstrate the dataset mismatch.
+Importing a CSV creates a new simulated input. A new assessment has no reference label. Find the original ID with **Search records** and open **Compare models** to demonstrate the dataset mismatch.
 
 ### Show a complete workflow
 

@@ -1,7 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import {
-  BookOpen,
   ListChecks,
   ClipboardCheck,
   ChartNoAxesCombined,
@@ -16,7 +15,6 @@ import {
   Layers,
   Users,
   ClipboardList,
-  CircleHelp,
   LogOut,
   ArrowUpRight,
   ShieldCheck,
@@ -45,7 +43,7 @@ import { Dashboard, Library } from './overview'
 import { ReviewDesk } from './reviewDesk'
 import { Patients } from './patients'
 import { Editor, Detail } from './assessment'
-import { Research, Guide } from './research'
+import { Research } from './research'
 import './style.css'
 import { Admin, AdminContext } from './admin'
 import { Gate, PasswordDialog, logout, type Account } from './auth'
@@ -62,10 +60,7 @@ const sections = [
   },
   {
     title: 'Research',
-    items: [
-      ['model', 'Model results', ChartNoAxesCombined],
-      ['features', 'Feature guide', BookOpen],
-    ],
+    items: [['model', 'Model results', ChartNoAxesCombined]],
   },
 ] as const
 const management = [
@@ -82,13 +77,11 @@ const management = [
 const currentPath = () => location.hash.slice(1) || 'dashboard'
 function Navigation({
   close,
-  help,
   password,
   admin,
   path,
 }: {
   close: () => void
-  help: () => void
   password: () => void
   admin: boolean
   path: string
@@ -130,16 +123,10 @@ function Navigation({
         ))}
       </nav>
       <div className="sideFoot">
-        <button className="help" onClick={password} title="Change password">
+        <button className="passwordAction" onClick={password} title="Change password">
           <KeyRound />
           <span>Change password</span>
         </button>
-        {!admin && (
-          <button className="help" onClick={help} title="Help & shortcuts">
-            <CircleHelp />
-            <span>Help & shortcuts</span>
-          </button>
-        )}
         <div className="notice">
           <div>
             <FlaskConical />
@@ -221,47 +208,6 @@ function Finder({ close }: { close: () => void }) {
     </Dialog>
   )
 }
-function Help({ close }: { close: () => void }) {
-  return (
-    <Dialog title="Help & shortcuts" close={close} wide>
-      <div className="prose">
-        <h3>Start an assessment</h3>
-        <p>
-          Choose New assessment, then load an example, enter all 21 features or import one CSV row. The
-          feature guide lists units and accepted ranges.
-        </p>
-        <h3>Explore your results</h3>
-        <p>
-          Open an assessment for class scores, explanations and a PDF. Change the top model selector to
-          compare the same inputs. Stack v2 adds LIME and a contrasting example.
-        </p>
-        <h3>Keep simulated cases</h3>
-        <p>
-          Create simulated patient profiles and save assessments under your account. Only feature values and
-          links are saved. Results are recomputed by the selected model. Never enter identifying or clinical
-          data.
-        </p>
-        <h3>Keyboard shortcuts</h3>
-        <div className="line">
-          Find a record<kbd>Ctrl / ⌘ + K</kbd>
-        </div>
-        <div className="line">
-          New assessment<kbd>Alt + N</kbd>
-        </div>
-        <div className="line">
-          Close dialog<kbd>Esc</kbd>
-        </div>
-        <p>
-          Source ·{' '}
-          <a href="https://doi.org/10.24432/C51S4N" target="_blank" rel="noreferrer">
-            UCI Cardiotocography ↗
-          </a>{' '}
-          · Campos & Bernardes, CC BY 4.0
-        </p>
-      </div>
-    </Dialog>
-  )
-}
 function Page() {
   const { path, data, mine } = useApp()
   const [key, param] = path.split('/')
@@ -270,7 +216,6 @@ function Page() {
   if (key === 'reviews' && Object.hasOwn(data.rows, param)) return <Detail fromDesk={param} />
   if (path === 'cases') return <Library key={String(mine)} />
   if (path === 'patients' || Object.hasOwn(data.patients, path)) return <Patients />
-  if (path === 'features') return <Guide />
   if (path === 'model') return <Research />
   if (key === 'new' && (!param || Object.hasOwn(data.patients, param))) return <Editor patient={param} />
   if (key === 'edit' && Object.hasOwn(data.rows, param)) return <Editor from={param} />
@@ -290,7 +235,7 @@ function App({ account }: { account: Account }) {
   function route() {
     const path = currentPath()
     const restricted = ['admin', 'audit', 'trends', 'usability'].includes(path)
-    if (admin === restricted) return path
+    if (admin === restricted && path !== 'features') return path
     const home = admin ? 'admin' : 'dashboard'
     history.replaceState(null, '', '#' + home)
     return home
@@ -370,7 +315,6 @@ function App({ account }: { account: Account }) {
     }
   }, [])
   useEffect(() => {
-    document.title = siteName + ' · ' + (document.querySelector('h1')?.textContent || 'CTG research')
     document.querySelector('main')?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }, [path, !!data])
@@ -392,7 +336,7 @@ function App({ account }: { account: Account }) {
     ) : (
       <Loading />
     )
-  const navProps = { admin, path, close, help: () => open('help'), password: () => open('password') }
+  const navProps = { admin, path, close, password: () => open('password') }
   async function changeModel(next: string) {
     if (pending || next === model) return
     try {
@@ -519,7 +463,6 @@ function App({ account }: { account: Account }) {
           action={logout}
         />
       )}
-      {modal === 'help' && <Help close={close} />}
       {modal === 'search' && <Finder close={close} />}
       {notice && (
         <div className="toast" role="status">

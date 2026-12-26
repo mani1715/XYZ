@@ -8,7 +8,6 @@ import {
   Eye,
   EyeOff,
   FlaskConical,
-  ChevronDown,
 } from 'lucide-react'
 import { siteName, api, Dialog, Empty, ErrorLine, errorText, Loading, Spinner, store } from './common'
 import './auth.css'
@@ -217,7 +216,6 @@ function Login({ initial }: { initial: Session }) {
           ) : (
             <>
               <h1>Sign in</h1>
-              <p>Select your role and enter your account details.</p>
               <form onSubmit={submit}>
                 <fieldset disabled={busy} className="loginFields">
                   <div className="roles" role="group" aria-label="Account role">
@@ -265,19 +263,6 @@ function Login({ initial }: { initial: Session }) {
                   </button>
                 </fieldset>
               </form>
-              <details className="accessHelp">
-                <summary>
-                  Need help signing in?
-                  <ChevronDown />
-                </summary>
-                <p>
-                  {role === 'admin'
-                    ? 'Use the administrator credentials provided by the local operator.'
-                    : 'Ask your administrator for a doctor account.'}{' '}
-                  Temporary passwords expire after seven days. Contact the local operator to recover an
-                  activated account.
-                </p>
-              </details>
             </>
           )}
         </div>

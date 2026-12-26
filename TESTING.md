@@ -21,7 +21,7 @@ Checks run on the local Windows workspace and loopback Docker deployment. The re
 
 - [API checks](test_app.py) cover role enforcement, wrong-role login, first sign-in, password changes, recovery, expiry, throttling, disabling, previous schema upgrades, private ownership, input validation, predictions, SHAP reconstruction, PDFs and trends. A simulated edit across models adds a second snapshot, a different doctor cannot delete it, and owner deletion clears both snapshots.
 - [Study checks](test_study.py) cover split isolation, train-only scaling and feature selection, saved calibration fits, decision boundaries, band edges, invalid SUS responses and empty input.
-- [Browser workflows](smoke.py) and [responsive checks](check_ui.py) cover representative screens and actions. Login, password setup, dashboard, assessment list, case detail, model overview, validation, feature guide, new assessment, patient list, accounts, audit and trends are included in the geometry checks.
+- [Browser workflows](smoke.py) and [responsive checks](check_ui.py) cover representative screens and actions. Login, password setup, dashboard, record search, assessment list, case detail, model overview, validation, review desk, new assessment, patient list, accounts, audit, trends and usability scoring are included in the geometry checks.
 
 ## Scope limits
 

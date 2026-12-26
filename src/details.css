@@ -308,35 +308,6 @@ hr {
 .figure button:hover h2 {
   color: var(--primary);
 }
-.guide {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 16px;
-}
-.guide .box {
-  padding: 19px;
-}
-.guide .box span {
-  border-radius: 6px;
-  color: var(--dark);
-  background: var(--soft);
-  display: inline-block;
-  min-width: 37px;
-  text-align: center;
-  padding: 5px 8px;
-  font-size: 12px;
-  font-weight: 620;
-}
-.guide h3 {
-  margin: 13px 0 6px;
-}
-.guide p {
-  font-size: 13px;
-}
-.guide small {
-  font-size: 11.5px;
-}
 @media (max-width: 1150px) {
   .steps {
     gap: 14px;
@@ -352,9 +323,6 @@ hr {
 @media (max-width: 900px) {
   .entry {
     grid-template-columns: 1fr;
-  }
-  .guide {
-    grid-template-columns: 1fr 1fr;
   }
 }
 @media (max-width: 680px) {
@@ -381,13 +349,9 @@ hr {
   .formBottom .btn {
     padding: 0 9px;
   }
-  .guide,
   .fields,
   .profile {
     grid-template-columns: 1fr;
-  }
-  .guide .box {
-    padding: 15px;
   }
   .fields {
     gap: 16px;

@@ -278,6 +278,12 @@ export function Select({
   )
 }
 export function Title({ title, sub, children }: { title: string; sub: ReactNode; children?: ReactNode }) {
+  useEffect(() => {
+    document.title = siteName + ' · ' + title
+    return () => {
+      document.title = siteName
+    }
+  }, [title])
   return (
     <div className="heading">
       <div>

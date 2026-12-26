@@ -366,7 +366,7 @@ export function Editor({ from, patient }: { from?: string; patient?: string }) {
             <small>{count} of 21 ready</small>
           </div>
           <Progress value={count / 21} />
-          <p>{started ? 'Draft saved in this tab.' : 'Complete the three sections or load an example.'}</p>
+          {started && <p>Draft saved in this tab.</p>}
           <hr />
           <h3>Simulated patient</h3>
           <Select
@@ -386,10 +386,6 @@ export function Editor({ from, patient }: { from?: string; patient?: string }) {
             <UserPlus />
             Add patient
           </button>
-          <hr />
-          <a className="link" href="#features">
-            Open feature guide <ArrowRight />
-          </a>
         </div>
       </div>
       {modal === 'upload' && <CsvUpload close={() => open('')} fill={fill} />}
@@ -588,7 +584,7 @@ function Summary({ r, show }: { r: Result; show: () => void }) {
               <strong>{r.score.toFixed(1)}</strong> / 100 <b>{r.band}</b>
             </div>
             <p>50 × P(Suspect) + 100 × P(Pathological)</p>
-            <div className="band-guide">
+            <div className="index-bands">
               {['Low', 'Intermediate', 'High'].map((band, i) => (
                 <span key={band} className={band === r.band ? 'selected' : ''}>
                   {band} <b>{['< ' + cuts[0], cuts[0] + ' to < ' + cuts[1], '≥ ' + cuts[1]][i]}</b>
