@@ -1,5 +1,6 @@
 import { cuts } from '../rules.json'
 import { WorkspaceBanner } from './workspaceBanner'
+import { AssessmentDetection, pathMatch, referenceFilters, ReviewMark } from './pathology'
 import { useEffect, useState, useRef } from 'react'
 import { area, line, curveMonotoneX } from 'd3-shape'
 import {
@@ -14,6 +15,7 @@ import {
   ChevronRight,
   ChevronLeft,
   FileText,
+  Flag,
   Filter,
   Database,
   FolderHeart,
@@ -54,7 +56,7 @@ function Scope() {
         setMine(v === 'mine')
       }}
     >
-      <option value="uci">UCI dataset</option>
+      <option value="uci">CTG.xls</option>
       <option value="mine">My cases</option>
     </Select>
   ) : null
@@ -314,9 +316,18 @@ const filters = [
   ...labels.map((l, i) => [String(i), l]),
   ['low', 'Low confidence'],
   ['wrong', 'Label mismatch'],
+  ['path-review', 'Pathological review'],
+  ['path-reference', 'Pathological label'],
+  ['class-hit', 'Model detected'],
+  ['class-missed', 'Model missed'],
+  ['class-false', 'Model false alarms'],
+  ['path-hit', 'Review detected'],
+  ['path-extra', 'Additional catches'],
+  ['path-missed', 'Missed by both'],
+  ['path-false', 'False flags'],
   ...indexBands.map((name) => ['band-' + name, name + ' index']),
 ]
-function filterBy(f: string) {
+export function filterBy(f: string) {
   store('filter', f)
   store('q')
   store('page')
@@ -326,6 +337,7 @@ function filterBy(f: string) {
 export function Dashboard() {
   const { entries, mine, data } = useApp(),
     n = entries.length
+  const flagged = entries.filter(([, r]) => r.pathologyReview).length
   const stats = [
     { label: 'Total assessments', icon: ClipboardList, value: n, cls: 'violet', to: '' },
     {
@@ -365,7 +377,7 @@ export function Dashboard() {
           sub={
             mine
               ? 'Your saved assessments and simulated patient profiles.'
-              : 'Fetal health predictions across the UCI cardiotocography dataset.'
+              : `${n.toLocaleString()} of ${data.report.counts.reduce((a, b) => a + b, 0).toLocaleString()} records held out for evaluation.`
           }
         >
           <Scope />
@@ -395,6 +407,14 @@ export function Dashboard() {
       </div>
       {n ? (
         <>
+          <button className="box path-strip" onClick={() => filterBy('path-review')}>
+            <Flag />
+            <span>
+              <b>Pathological review · {flagged} flagged</b>
+              <small>Includes Pathological predictions and additional review flags. Unflagged records can still be missed.</small>
+            </span>
+            <ArrowRight />
+          </button>
           <div className="graphs">
             <Confidence key={String(mine)} />
             <Donut />
@@ -489,6 +509,7 @@ export function Records({
               </td>
               <td>
                 <Badge i={r.prediction} />
+                <ReviewMark row={r} />
               </td>
               <td>
                 <div className={'conf ' + (r.uncertain ? 'c1' : '')}>
@@ -529,8 +550,9 @@ export function Records({
 }
 export function Library() {
   const { entries, data, mine, model } = useApp()
+  const savedFilter = read('filter') || ''
   const [q, setQ] = useState(read('q') || ''),
-    [filter, setFilter] = useState(mine && read('filter') === 'wrong' ? '' : read('filter') || '')
+    [filter, setFilter] = useState(mine && referenceFilters.includes(savedFilter) ? '' : savedFilter)
   const [sort, setSort] = useState(read('sort') || ''),
     [page, setPage] = useState(Number(read('page')) || 0)
   const size = 12
@@ -546,6 +568,7 @@ export function Library() {
       (!filter ||
         String(r.prediction) === filter ||
         (filter === 'low' && r.uncertain) ||
+        pathMatch(r, filter) ||
         filter === 'band-' + indexBand(r.score) ||
         (filter === 'wrong' && r.label !== undefined && r.label !== r.prediction)),
   )
@@ -587,6 +610,9 @@ export function Library() {
         ...data.keys,
         'index_band',
         'low_confidence_flag',
+        'pathological_review_flag',
+        'review_score_0_to_100',
+        'review_cutoff_0_to_100',
       ],
       ...list.map(([id, r]) => [
         id,
@@ -599,6 +625,9 @@ export function Library() {
         ...r.values,
         indexBand(r.score),
         r.uncertain ? 'yes' : 'no',
+        r.pathologyReview ? 'yes' : 'no',
+        (100 * r.pathologyScore).toFixed(4),
+        (100 * data.pathology.cutoff).toFixed(4),
       ]),
     ]
     csv(out.map((a) => a.join(',')).join('\r\n'), 'Fetal-Health-Risk-Assessment-' + model)
@@ -610,12 +639,20 @@ export function Library() {
         sub={
           mine
             ? 'Your saved CTG inputs, scored by the active model.'
-            : 'Review predictions against the original UCI labels.'
+            : 'Combined review includes Pathological predictions and additional review flags.'
         }
       >
         <Scope />
         <NewButton />
       </Title>
+      {!mine && (
+        <AssessmentDetection filter={filter} select={(key) => {
+          setQ('')
+          setFilter(key)
+          setPage(0)
+          setSort('')
+        }} />
+      )}
       <div className="box">
         <div className="line pad filters">
           <div className="searchBox">
@@ -641,7 +678,7 @@ export function Library() {
             label="Filter assessments"
           >
             {filters
-              .filter(([v]) => !mine || v !== 'wrong')
+              .filter(([v]) => !mine || !referenceFilters.includes(v))
               .map(([v, l]) => (
                 <option key={v} value={v}>
                   {l}

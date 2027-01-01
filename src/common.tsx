@@ -11,6 +11,8 @@ export type Row = {
   uncertain: boolean
   confidence: number
   score: number
+  pathologyReview: boolean
+  pathologyScore: number
   label?: number
   patient?: string | null
   updated?: string
@@ -19,7 +21,11 @@ export type Row = {
 }
 export type Patient = { age: number | null; weeks: number | null; created: string }
 export type Result = Row & {
+  pathologyModel: string
+  pathologyCutoff: number
+  pathologyShap: NonNullable<Result['indexShap']>
   recommendation: string
+  review: string
   modelVersion: string
   ruleVersion: string
   probabilities: number[]
@@ -62,6 +68,7 @@ export type Experiment = {
   brier: number
 }
 export type Data = {
+  pathology: { model: string; cutoff: number; target: number }
   user: string
   role: 'doctor'
   cutoff: number
@@ -69,7 +76,7 @@ export type Data = {
   patients: Record<string, Patient>
   names: string[]
   keys: string[]
-  report: Report & { development: number; test: number; test_groups: number }
+  report: Report & { counts: number[]; development: number; test: number; test_groups: number }
   validation: Report & {
     comparison: { win: number; lose: number; mcnemar: number; wilcoxon: number; interval: number[] }
     ablation: Experiment[]

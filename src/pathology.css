@@ -1,0 +1,236 @@
+.path-mark {
+  display: block;
+  color: #a22b49;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+.path-mark.missed {
+  color: #92420d;
+}
+.detection {
+  margin-bottom: var(--gap);
+  padding: 17px var(--pad) 12px;
+}
+.detection-head,
+.detection-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.detection-head {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.detection table {
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+.detection :is(th, td) {
+  text-align: center;
+  padding: 5px;
+  background: none;
+  font-size: 13px;
+}
+.detection thead th {
+  border: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.detection tr > th:first-child {
+  text-align: left;
+  padding-left: 10px;
+}
+.detection th[scope='row'] {
+  color: var(--ink);
+  font-weight: 610;
+}
+.detection tbody tr:last-child {
+  background: #f6f5ff;
+}
+.detection button {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  border-radius: 7px;
+  min-height: 32px;
+  min-width: 42px;
+  padding: 4px 9px;
+  font-variant-numeric: tabular-nums;
+}
+.detection-links button {
+  border: 1px solid #dedaf9;
+}
+.detection td button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #b6acec;
+}
+.detection button:hover:not(:disabled) {
+  background: #ebe8ff;
+}
+.detection button[aria-pressed='true'],
+.detection button[aria-pressed='true']:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  text-decoration: none;
+}
+.detection button:disabled {
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 1;
+}
+@media (max-width: 680px) {
+  .detection {
+    padding: 14px 12px;
+  }
+  .detection-head {
+    gap: 10px;
+  }
+  .detection-links {
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+  }
+  .detection-links button {
+    flex: 1;
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .detection table {
+    display: grid;
+    grid-template-columns: 0.95fr 1fr 1.1fr;
+  }
+  .detection thead,
+  .detection tbody {
+    display: contents;
+  }
+  .detection tr {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+  }
+  .detection tr > :is(th, td) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    padding: 2px;
+    min-height: 32px;
+  }
+  .detection tr > th:first-child {
+    text-align: center;
+    padding: 6px 2px;
+  }
+  .detection thead tr > th {
+    justify-content: start;
+    text-align: left;
+  }
+  .detection td button {
+    padding-inline: 5px;
+  }
+}
+.path-strip,
+.signal {
+  display: flex;
+  gap: 13px;
+  padding: 16px var(--pad);
+  border-color: #ecc9d2;
+  margin: 18px 0;
+  background: linear-gradient(105deg, #fff3f5, #fff);
+}
+.signal > svg,
+.path-strip > svg {
+  color: #ab274c;
+  flex-shrink: 0;
+}
+.signal h2,
+.path-strip b {
+  color: #952345;
+  font-size: 15px;
+}
+.signal p,
+.path-strip p,
+.path-comparison p,
+.review-shap p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+.signal .signal-reference {
+  font-weight: 600;
+  color: #692438;
+}
+.path-strip {
+  align-items: center;
+  flex-wrap: wrap;
+  text-align: left;
+  width: 100%;
+}
+.path-strip span {
+  flex: 1;
+  min-width: 145px;
+}
+.path-strip:hover {
+  border-color: #bc6e85;
+}
+.path-strip small {
+  display: block;
+  margin-top: 4px;
+}
+.path-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0;
+}
+.path-comparison > div {
+  padding: 17px;
+  background: #f5f6fb;
+  border-radius: 10px;
+}
+.path-comparison > div + div {
+  background: #f3f1ff;
+}
+.path-comparison strong {
+  display: block;
+  font-size: 21px;
+  margin-top: 8px;
+}
+.path-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-bottom: 12px;
+}
+.path-actions button {
+  min-height: 32px;
+}
+.review-shap {
+  padding: 14px;
+  margin: 16px 0 12px;
+  border-radius: 10px;
+  background: #f5f4fd;
+}
+.review-shap h3 {
+  font-size: 14px;
+}
+.review-shap b {
+  color: #483897;
+}
+@media (max-width: 680px) {
+  .path-comparison {
+    grid-template-columns: 1fr;
+  }
+  .signal,
+  .path-strip {
+    gap: 9px;
+    padding: 14px;
+  }
+  .signal > svg {
+    width: 16px;
+  }
+}

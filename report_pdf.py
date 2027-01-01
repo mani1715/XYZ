@@ -73,7 +73,7 @@ def render(r, names, keys, labels, case, patient):
         rect(x, 607, 162, 5, "#eef0f6", 2)
         if p > 0:
             rect(x, 607, 162 * p, 5, COLORS[i], min(81 * p, 2))
-    text(35, 588, r["review"], 10, ROSE if r["uncertain"] else VIOLET, True)
+    text(35, 588, r["review"], 10, ROSE if r["uncertain"] or r["pathologyReview"] else VIOLET, True)
     text(
         35,
         556,
@@ -94,9 +94,19 @@ def render(r, names, keys, labels, case, patient):
         text(116, y, name, 9.5)
         text(399, y, f"{v:.10g}", 9.5, right=True)
         text(550, y, f"{e:+.4f}", 9.5, VIOLET if e >= 0 else ROSE, True, True)
+    verdict = "flagged" if r["pathologyReview"] else "not flagged"
+    if r.get("label") == 2 and not r["pathologyReview"]:
+        verdict = "MISSED Pathological label"
+    elif "label" in r and r["pathologyReview"] and r["label"] != 2:
+        verdict = "false flag vs. dataset"
+    elif r.get("label") == 2 and pred != 2:
+        verdict = "caught by review only"
+    text(34, 101, f"Pathological review: {verdict}  /  {r['pathologyModel']} score "
+         f"{100*r['pathologyScore']:.2f} of 100  /  cutoff {100*r['pathologyCutoff']:.2f}. Not a clinical probability.",
+         8.8, ROSE if r["pathologyReview"] or r.get("label") == 2 else GRAY, True)
     text(
         34,
-        87,
+        84,
         f"Base margin {r['base']:.4f}. SHAP values explain changes in the predicted class margin, not causality.",
         9,
         GRAY,
@@ -172,6 +182,9 @@ def render(r, names, keys, labels, case, patient):
         rect(34, 76, 527, 58, "#efefff", 8)
         text(48, 113, "Interpreting the three outputs", 10, VIOLET, True)
         text(48, 93, "Index points, raw class scores and local probability weights use different units. Their rankings may differ.", 9, GRAY)
+    top = r["pathologyShap"]["factors"][0]
+    text(34, 65, f"Separate review score  /  Largest SHAP effect: {top['name']} ({top['value']}) "
+         f"{top['points']:+.2f} points.", 8.6, GRAY)
     c.save()
     stream.seek(0)
     return stream

@@ -1,5 +1,5 @@
 {
-  "version": "R1",
+  "version": "R2",
   "cuts": [25, 75],
   "confidence": 0.75,
   "guidance": [

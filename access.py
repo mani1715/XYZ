@@ -23,6 +23,7 @@ CONTROL_EVENTS = (
     "logout",
     "password_changed",
     "account_created",
+    "account_renamed",
     "account_enabled",
     "account_disabled",
     "role_changed",
@@ -111,8 +112,10 @@ def insert_user(user, role):
     return temporary
 
 
-def bootstrap():
+def bootstrap(doctor_name="Student"):
     """Local operator only. No HTTP registration or first-admin endpoint."""
+    if not valid_name(doctor_name):
+        raise ValueError("Invalid initial doctor username.")
     conn = db()
     with conn:
         conn.execute("BEGIN IMMEDIATE")
@@ -120,7 +123,7 @@ def bootstrap():
             raise ValueError("The database already has an administrator.")
         result = {}
         for role in ROLES:
-            username = role
+            username = doctor_name if role == "doctor" else role
             while conn.execute(
                 "SELECT 1 FROM users WHERE name=? COLLATE NOCASE", (username,)
             ).fetchone():

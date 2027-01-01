@@ -207,6 +207,22 @@ export function IndexShap({ r, show }: { r: Result; show?: () => void }) {
     <section className={'box pad why' + (show ? '' : ' why-full')} lang={te ? 'te' : 'en'}>
       {heading}
       <Narrative r={r} te={te} />
+      {!show && r.pathologyShap && (
+        <div className="review-shap">
+          <h3>{te ? 'పాథలాజికల్ సమీక్ష స్కోరు' : 'Pathological review score'} · {r.pathologyModel}</h3>
+          <p>
+            {te
+              ? `స్కోరు ${(100 * r.pathologyScore).toFixed(2)}/100. సమీక్షకు పరిమితి ${(100 * r.pathologyCutoff).toFixed(2)}. ఇది వేరే మోడల్ స్కోరు. ఇది వైద్యపరమైన ప్రమాద శాతం కాదు.`
+              : `Score ${(100 * r.pathologyScore).toFixed(2)}/100 · Cutoff ${(100 * r.pathologyCutoff).toFixed(2)}. This separate score is not a clinical probability.`}
+          </p>
+          <p>{te
+            ? `అత్యధిక ప్రభావం చూపిన మూడు అంశాలు. ${r.pathologyShap.referenceCount} ఉదాహరణల సగటు ${r.pathologyShap.base.toFixed(2)} పాయింట్లు.`
+            : `Three largest SHAP effects on the separate score, relative to a mean of ${r.pathologyShap.base.toFixed(2)} across ${r.pathologyShap.referenceCount} development records.`}</p>
+          {r.pathologyShap.factors.slice(0, 3).map(f => (
+            <p key={f.name}>{nameOf(f, te)} ({f.value}) <b>{points(f.points, te)}</b></p>
+          ))}
+        </div>
+      )}
       {!show && (
         <div className="score-math">
           {[

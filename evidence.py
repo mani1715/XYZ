@@ -20,7 +20,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import roc_auc_score
 from study import partitions, work, metrics
-from dataset import X, y, g, dev, test, out
+from dataset import CTG_PATH, X, y, g, dev, test, out
 from publish_study import publish
 from rules import MODELS, VERSION
 
@@ -114,7 +114,13 @@ def packets():
         work / "cohorts.csv"
     )
     names = [
-        "data/ctg.zip",
+        CTG_PATH.as_posix(),
+        "artifacts/pathology.json",
+        "artifacts/pathology.joblib",
+        "artifacts/study/pathology-audit.json",
+        "pathology.py",
+        "train_pathology.py",
+        "audit_pathology.py",
         "artifacts/model.cbm",
         "artifacts/stack.joblib",
         "artifacts/report.json",
@@ -175,7 +181,7 @@ def packets():
                 )
             )
             if not i:
-                stream = app.render(r, app.names, app.keys, app.labels, key, None)
+                stream = app.render(dict(r, label=example["label"]), app.names, app.keys, app.labels, key, None)
                 (out / ("stack-report.pdf" if mode else "sample.pdf")).write_bytes(stream.read())
     pd.DataFrame(rows).to_csv(work / "review-cases.csv", index=False)
 

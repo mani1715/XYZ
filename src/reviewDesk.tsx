@@ -20,16 +20,19 @@ import {
   type Model,
 } from './common'
 import './reviewDesk.css'
+import { ReviewMark } from './pathology'
 
 export function ReviewDesk() {
   const { data, model } = useApp()
   const [filter, choose] = useState('pending')
   const [limit, more] = useState(12)
   const saved = Object.entries(data.rows).filter(([key]) => key.startsWith('MY-'))
-  const pending = saved.filter(([, r]) => !r.reviewed).sort((a, b) => a[1].confidence - b[1].confidence)
+  const pending = saved.filter(([, r]) => !r.reviewed).sort((a, b) =>
+    Number(b[1].pathologyReview) - Number(a[1].pathologyReview) || a[1].confidence - b[1].confidence)
+  const priority = pending.filter(([, r]) => r.pathologyReview)
   const flagged = pending.filter(([, r]) => r.uncertain)
   const reviewed = saved.filter(([, r]) => r.reviewed)
-  const shown = filter === 'flagged' ? flagged : filter === 'reviewed' ? reviewed : pending
+  const shown = filter === 'priority' ? priority : filter === 'flagged' ? flagged : filter === 'reviewed' ? reviewed : pending
   return (
     <>
       <Title
@@ -42,6 +45,7 @@ export function ReviewDesk() {
         {(
           [
             ['pending', 'Awaiting review', pending.length],
+            ['priority', 'Pathological review', priority.length],
             ['flagged', 'Low confidence', flagged.length],
             ['reviewed', 'Reviewed', reviewed.length],
           ] as const
@@ -63,13 +67,13 @@ export function ReviewDesk() {
       <section className="box section queue-box">
         <div className="pad">
           <h2>
-            {filter === 'flagged'
+            {filter === 'priority' ? 'Pending Pathological reviews' : filter === 'flagged'
               ? 'Flagged for manual review'
               : filter === 'reviewed'
                 ? 'Reviewed assessments'
                 : 'Pending assessments'}
           </h2>
-          {shown.length > 0 && filter !== 'reviewed' && <p className="subtitle">Lowest confidence first</p>}
+          {shown.length > 0 && filter !== 'reviewed' && <p className="subtitle">Pathological flags first, then lowest confidence</p>}
         </div>
         {shown.length ? (
           <>
@@ -77,6 +81,7 @@ export function ReviewDesk() {
               <a className="desk-row" href={'#reviews/' + id} key={id}>
                 <div>
                   <strong>{id}</strong>
+                  <ReviewMark row={r} />
                   <small>
                     {r.patient || 'Unassigned'} ·{' '}
                     {r.reviewed ? 'Reviewed ' + formatDate(r.reviewed) : 'Revision ' + r.revision}
@@ -105,7 +110,7 @@ export function ReviewDesk() {
             title={
               !saved.length
                 ? 'No saved assessments'
-                : filter === 'flagged'
+                : filter === 'priority' ? 'No pending Pathological flags' : filter === 'flagged'
                   ? 'No pending low-confidence cases'
                   : filter === 'reviewed'
                     ? 'No reviews yet'
@@ -195,8 +200,8 @@ function ModelPanel({ r, model }: { r: Result; model: Model }) {
           <b>{r.score.toFixed(1)} / 100</b>
         </div>
       </div>
-      <p className={r.uncertain ? 'manual-flag' : 'review-standard'}>
-        {r.uncertain ? 'Low confidence · Manual review flagged' : 'Independent review required'}
+      <p className={r.uncertain || r.pathologyReview ? 'manual-flag' : 'review-standard'}>
+        {r.pathologyReview ? r.review : r.uncertain ? 'Low confidence · Manual review flagged' : 'Independent review required'}
       </p>
       <div className="probabilities">
         {labels.map((l, i) => (

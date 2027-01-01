@@ -61,6 +61,8 @@ with workspace() as (browser, url, credentials):
             p.locator(".finder a").click()
             expect(p.locator("h1")).to_have_text("CTG-0598")
             expect(p).to_have_title("Fetal Health Risk Assessment · CTG-0598")
+            expect(p.locator(".signal")).to_contain_text("Missed Pathological case")
+            check("Missed Pathological case")
         if route == "CTG-0021":
             p.locator(".language").click()
             expect(p.locator(".why")).to_have_attribute("lang","te")

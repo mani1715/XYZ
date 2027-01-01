@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Activity, ChartNoAxesCombined, Crosshair, Download, Info, Target } from 'lucide-react'
 import { useApp, Title, models, labels, Select, pct, Progress, csv, type Scores } from './common'
 import { Bars, Tabs } from './assessment'
+import { PathologyResults } from './pathology'
+import { filterBy } from './overview'
 
 function Classes({ value, change }: { value: number; change: (v: number) => void }) {
   return (
@@ -77,6 +79,7 @@ function Scoreboard({ m }: { m: Scores }) {
           </div>
         ))}
       </div>
+      <PathologyResults open={filterBy} />
       <div className="pair section">
         <div>
           <Grid matrix={m.matrix} />

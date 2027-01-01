@@ -46,6 +46,7 @@ import { groups, check, limits, descriptions } from './features'
 import { PatientForm } from './patients'
 import { CompareModels, ReviewControl } from './reviewDesk'
 import { IndexShap } from './indexShap'
+import { ReviewSignal } from './pathology'
 import './details.css'
 type Draft = { owner: string | null; route: string; values: string[]; patient: string; step: number }
 type Preview = { values: number[]; route: string; key?: string; patient: string; owner: string | null }
@@ -392,7 +393,7 @@ export function Editor({ from, patient }: { from?: string; patient?: string }) {
       {modal === 'sample' && (
         <Confirm
           title="Load an example?"
-          text="This replaces the current inputs with one UCI example."
+          text="This replaces the current inputs with one record from CTG.xls."
           close={() => open('')}
           label="Load example"
           danger={false}
@@ -599,9 +600,10 @@ function Summary({ r, show }: { r: Result; show: () => void }) {
         <IndexShap r={r} show={show} />
       </div>
       <div className="review section">
-        {r.uncertain ? <TriangleAlert /> : <Info />}
+        {r.uncertain || r.pathologyReview ? <TriangleAlert /> : <Info />}
         <div>
-          <h3>{r.uncertain ? 'Low confidence · Manual review flagged' : 'Independent review required'}</h3>
+          <h3>{r.pathologyReview ? (r.uncertain ? 'Pathological review · Low confidence' : 'Pathological review flagged')
+            : r.uncertain ? 'Low confidence · Manual review flagged' : 'Independent review required'}</h3>
           <p>{r.recommendation}</p>
           <p>
             Confidence is the largest model probability. It does not establish a diagnosis or measure clinical
@@ -751,6 +753,7 @@ export function Detail({ fromDesk }: { fromDesk?: string }) {
           </button>
         )}
       </Title>
+      <ReviewSignal r={r} truth={row?.label} />
       {own && row && row.revision !== undefined && <ReviewControl id={id!} row={row} result={r} />}
       <Tabs names={['Overview', 'Explanation', 'CTG inputs', 'Compare models']} tab={tab} change={select} />
       {tab === 0 ? (

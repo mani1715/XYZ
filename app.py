@@ -9,6 +9,7 @@ from catboost import CatBoostClassifier, Pool
 from scipy.special import softmax
 from report_pdf import render
 from rules import CONFIG, MODELS, VERSION, review
+import pathology
 
 app = Flask(__name__)
 app.config.update(
@@ -62,6 +63,8 @@ for row in csv.DictReader((root / "examples.csv").open()):
 
 stack = joblib.load(root / "stack.joblib")
 assert keys == stack.features
+if keys != pathology.SPEC["features"]:
+    raise ValueError("Pathological review features are out of order")
 validation = json.loads((root / "validation.json").read_text())
 validation.update(json.loads((root / "experiments.json").read_text()))
 reference = np.loadtxt(root / "reference.csv", delimiter=",", skiprows=1)
@@ -76,6 +79,9 @@ for (key, row), p in zip(
 assert sum(r["label"] == r["prediction"] for r in stack_examples.values()) == round(
     len(examples) * validation["results"]["Stack"]["accuracy"]
 )
+for key, score in zip(examples, pathology.scores([r["values"] for r in examples.values()])):
+    for records in (examples, stack_examples):
+        records[key].update(pathology.decision(records[key]["prediction"], score))
 
 
 @app.get("/health")
@@ -128,9 +134,16 @@ def predict(v, details=True, use_stack=False):
         confidence=float(p[c]),
         prediction=c,
         probabilities=p.tolist(),
+        **pathology.decision(c, pathology.scores([v])[0]),
         **review(p, "stack" if use_stack else "cat"),
     )
+    if result["pathologyReview"]:
+        result["review"] = "Pathological review flagged" + (" / Low confidence" if result["uncertain"] else "")
+        result["recommendation"] = "Compare both model outputs with the source independently. This flag is for research review only."
     if details:
+        result["pathologyCutoff"] = pathology.SPEC["cutoff"]
+        result["pathologyModel"] = pathology.SPEC["model"]
+        result["pathologyShap"] = pathology.explain_review(v, reference)
         if use_stack:
             phi = stack.contributions([v])[0, c]
             result.update(explain(stack, reference, ref_classes, v, c))
@@ -174,6 +187,7 @@ def data():
             )
     return dict(
         rows=rows,
+        pathology={k: pathology.SPEC[k] for k in ("model", "cutoff", "target")},
         cutoff=CONFIG["confidence"],
         role=g.identity["role"],
         user=session["user"],
@@ -357,6 +371,7 @@ def pdf():
     elif key in examples:
         if r["values"] != examples[key]["values"]:
             abort(409)
+        r["label"] = examples[key]["label"]
     elif key.startswith("MY-") and key[3:].isdigit() and "user" in session:
         saved = (
             db()

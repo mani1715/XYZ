@@ -1,4 +1,4 @@
-import io, json, zipfile
+import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -22,9 +22,12 @@ from imblearn.over_sampling import SMOTE
 
 out = Path('artifacts')
 out.mkdir(exist_ok=True)
-book = pd.ExcelFile(io.BytesIO(zipfile.ZipFile('data/ctg.zip').read('CTG.xls')))
-d = book.parse('Data',header=1,nrows=2126)
-raw = book.parse('Raw Data',header=0,skiprows=[1],nrows=2126)
+CTG_PATH = Path('data/CTG.xls')
+# Rows 3–2128 contain the segments. Both sheets end with summary rows.
+with pd.ExcelFile(CTG_PATH, engine='xlrd') as book:
+    d = book.parse('Data', header=1, nrows=2126)
+    raw = book.parse('Raw Data', header=0, skiprows=[1], nrows=2126)
+assert d.NSP.isin([1, 2, 3]).all() and raw.FileName.notna().all()
 assert (d[['b','e','NSP']].values == raw[['b','e','NSP']].values).all()
 x = d.loc[:,'LB':'Tendency'].rename(columns=lambda c:c.split('.')[0]).round(8)
 assert x.shape == (2126,21) and x.notna().all().all()

@@ -1,0 +1,119 @@
+{
+  "rows": 474,
+  "positives": 57,
+  "recordings": 73,
+  "positiveRecordings": 11,
+  "rules": "R2 / 7af62f08",
+  "models": {
+    "cat": {
+      "version": "CatBoost v1 / 39da00a8adb3",
+      "prediction": {
+        "tp": 54,
+        "fp": 1,
+        "fn": 3,
+        "tn": 416,
+        "recall": 0.9473684210526315,
+        "precision": 0.9818181818181818,
+        "specificity": 0.9976019184652278
+      },
+      "review": {
+        "tp": 56,
+        "fp": 25,
+        "fn": 1,
+        "tn": 392,
+        "recall": 0.9824561403508771,
+        "precision": 0.691358024691358,
+        "specificity": 0.9400479616306955
+      },
+      "additionalHits": [
+        "CTG-0698",
+        "CTG-1728"
+      ],
+      "missed": [
+        "CTG-0598"
+      ],
+      "falseFlags": [
+        "CTG-0407",
+        "CTG-0408",
+        "CTG-0409",
+        "CTG-0410",
+        "CTG-0596",
+        "CTG-0780",
+        "CTG-0781",
+        "CTG-0782",
+        "CTG-0783",
+        "CTG-0785",
+        "CTG-1335",
+        "CTG-1339",
+        "CTG-1346",
+        "CTG-1652",
+        "CTG-1653",
+        "CTG-1934",
+        "CTG-1935",
+        "CTG-1936",
+        "CTG-1937",
+        "CTG-1938",
+        "CTG-1940",
+        "CTG-2024",
+        "CTG-2025",
+        "CTG-2041",
+        "CTG-2042"
+      ]
+    },
+    "stack": {
+      "version": "Stack v2 / 99fae4afad1a",
+      "prediction": {
+        "tp": 54,
+        "fp": 0,
+        "fn": 3,
+        "tn": 417,
+        "recall": 0.9473684210526315,
+        "precision": 1.0,
+        "specificity": 1.0
+      },
+      "review": {
+        "tp": 56,
+        "fp": 25,
+        "fn": 1,
+        "tn": 392,
+        "recall": 0.9824561403508771,
+        "precision": 0.691358024691358,
+        "specificity": 0.9400479616306955
+      },
+      "additionalHits": [
+        "CTG-0698",
+        "CTG-1728"
+      ],
+      "missed": [
+        "CTG-0598"
+      ],
+      "falseFlags": [
+        "CTG-0407",
+        "CTG-0408",
+        "CTG-0409",
+        "CTG-0410",
+        "CTG-0596",
+        "CTG-0780",
+        "CTG-0781",
+        "CTG-0782",
+        "CTG-0783",
+        "CTG-0785",
+        "CTG-1335",
+        "CTG-1339",
+        "CTG-1346",
+        "CTG-1652",
+        "CTG-1653",
+        "CTG-1934",
+        "CTG-1935",
+        "CTG-1936",
+        "CTG-1937",
+        "CTG-1938",
+        "CTG-1940",
+        "CTG-2024",
+        "CTG-2025",
+        "CTG-2041",
+        "CTG-2042"
+      ]
+    }
+  }
+}

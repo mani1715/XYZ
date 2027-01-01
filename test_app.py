@@ -25,7 +25,7 @@ def database(tmp_path, monkeypatch):
 @pytest.fixture
 def passwords(database):
     with app.app.app_context():
-        return bootstrap()
+        return bootstrap(doctor_name="doctor")
 
 
 def post(client, path, **body):
@@ -92,6 +92,18 @@ def test_no_public_signup_or_private_access(database):
         post(guest, "account/password", current=NEW_PASSWORD, password="other-password-99").status_code
         == 401
     )
+
+
+def test_default_student_account_is_doctor_only(database):
+    with app.app.app_context():
+        credentials = bootstrap()
+    assert set(credentials) == {"Student", "admin"}
+    temporary = credentials["Student"]
+    client = app.app.test_client()
+    assert login(client, "Student", "admin", temporary).status_code == 401
+    student = activate("Student", "doctor", temporary)
+    assert student.get("/data").status_code == 200
+    assert_admin_routes_blocked(student, 403)
 
 
 def test_bootstrap_and_login_roles(passwords):
@@ -230,12 +242,80 @@ def test_legacy_accounts_require_approval_and_retain_ownership(database):
         assert db.execute("SELECT password FROM users WHERE name='legacy'").fetchone()[0] == original
 
 
+def test_workbook_matches_served_records_and_shap_reference():
+    import numpy as np
+    from dataset import X, d, dev, idx, test, y
+
+    assert list(X.columns) == app.keys
+    assert d.NSP.value_counts().sort_index().tolist() == app.report["counts"]
+    assert len(d) - len(X) == app.report["excluded"]
+    assert len(dev) == app.report["development"]
+    np.testing.assert_array_equal(app.reference, X.iloc[dev].to_numpy())
+    expected_ids = [f"CTG-{i + 1:04d}" for i in idx[test]]
+    for records in (app.examples, app.stack_examples):
+        assert list(records) == expected_ids
+        np.testing.assert_array_equal([row["label"] for row in records.values()], y[test])
+        np.testing.assert_array_equal([row["values"] for row in records.values()], X.iloc[test].to_numpy())
+
+
 def test_group_and_prediction_consistency():
     assert len(app.examples) == app.report["test"]
     for row in app.examples.values():
         app.validate(row["values"])
     pred = app.model.predict([r["values"] for r in app.examples.values()]).flatten()
     assert (pred == [r["prediction"] for r in app.examples.values()]).all()
+
+
+def test_pathology_threshold_and_primary_override():
+    from pathology import SPEC, decision
+    from train_pathology import TARGET
+
+    cutoff = SPEC["cutoff"]
+    assert all(min(c["recall"]) >= TARGET for c in SPEC["candidates"].values())
+    assert SPEC["candidates"][SPEC["model"]]["cutoff"] == cutoff
+    assert decision(1, cutoff)["pathologyReview"]
+    assert not decision(0, cutoff - 1e-8)["pathologyReview"]
+    assert decision(2, 0.0)["pathologyReview"]
+
+
+@pytest.mark.parametrize("mode", ["cat", "stack"])
+def test_pathology_review_on_every_held_out_record(doctor, mode):
+    import numpy as np
+    from dataset import X, idx, test, y
+    from audit_pathology import counts
+
+    data = doctor.get("/data?model=" + mode).json
+    records = [data["rows"][f"CTG-{i+1:04d}"] for i in idx[test]]
+    scores = app.pathology.scores(X.iloc[test])
+    predicted = app.probabilities(X.iloc[test], mode == "stack").argmax(1)
+    flags = np.array([r["pathologyReview"] for r in records])
+    np.testing.assert_array_equal(predicted, [r["prediction"] for r in records])
+    np.testing.assert_allclose(scores, [r["pathologyScore"] for r in records])
+    np.testing.assert_array_equal(flags, (predicted == 2) | (scores >= data["pathology"]["cutoff"]))
+    audit = json.loads((app.root / "study/pathology-audit.json").read_text())
+    assert audit["rules"] == app.VERSION
+    assert audit["models"][mode]["prediction"] == counts(y[test] == 2, predicted == 2)
+    assert audit["models"][mode]["review"] == counts(y[test] == 2, flags)
+    assert audit["models"][mode]["additionalHits"] == ["CTG-0698", "CTG-1728"]
+    assert audit["models"][mode]["missed"] == ["CTG-0598"]
+    assert audit["models"][mode]["review"]["fp"] == 25
+
+
+def test_pathology_review_uses_measurements_for_previews_and_saved_rows(doctor):
+    for case, flag in [("CTG-0598", False), ("CTG-0698", True), ("CTG-0407", True)]:
+        values = app.examples[case]["values"]
+        result = post(doctor, "predict", model="cat", values=values).json
+        assert "label" not in result and result["pathologyReview"] is flag
+        assert result["prediction"] == app.examples[case]["prediction"]
+        assert result["pathologyScore"] == app.examples[case]["pathologyScore"]
+        shap = result["pathologyShap"]
+        assert len(shap["factors"]) == 19
+        assert shap["base"] + sum(f["points"] for f in shap["factors"]) == pytest.approx(
+            100 * result["pathologyScore"], abs=1e-6)
+        key = post(doctor, "save", model="cat", values=values).json["key"]
+        saved = doctor.get("/data").json["rows"][key]
+        assert "label" not in saved and saved["pathologyReview"] is flag
+        assert post(doctor, "pdf", key=key, values=values).data.startswith(b"%PDF")
 
 
 def test_prediction(doctor):

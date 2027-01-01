@@ -46,6 +46,7 @@ const events: Record<string, string> = {
   logout: 'Signed out',
   password_changed: 'Password changed',
   account_created: 'Account created',
+  account_renamed: 'Account renamed',
   account_disabled: 'Account disabled',
   account_enabled: 'Account enabled',
   role_changed: 'Role changed',

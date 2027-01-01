@@ -8,4 +8,5 @@
 *.webp binary
 *.woff2 binary
 *.png binary
+*.xls binary
 *.zip binary

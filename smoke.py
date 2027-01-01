@@ -44,7 +44,56 @@ with workspace() as (browser, url, credentials):
     visit("features")
     p.wait_for_url(url + "#dashboard")
     p.wait_for_selector("[data-id]")
+    expect(p.locator('select[aria-label="Record set"] option:checked')).to_have_text("CTG.xls")
+    expect(p.locator(".workspace-banner")).to_contain_text("474 of 2,126 records held out")
     p.wait_for_function("document.querySelector('.plot svg').clientWidth>200")
+    expect(p.locator(".path-strip")).to_contain_text("81 flagged")
+    p.locator(".path-strip").click()
+    expect(p.locator(".pagination")).to_contain_text("of 81 records")
+    with p.expect_download() as download:
+        button("Export CSV").click()
+    flagged_rows = list(csv.DictReader(download.value.path().read_text().splitlines()))
+    assert len(flagged_rows) == 81 and all(r["pathological_review_flag"] == "yes" for r in flagged_rows)
+    assert sum(r["dataset_label"] == "Pathological" for r in flagged_rows) == 56
+    detection = p.locator(".detection")
+    for metric in ("94.74%", "98.25%", "98.18%", "69.14%"):
+        expect(detection).to_contain_text(metric)
+    p.get_by_label("Filter records by ID").fill("CTG-0598")
+    for label, group, total in [
+        ("Dataset label · All Pathological (57)", "path-reference", 57),
+        ("CatBoost v1 detected · 54 / 57", "class-hit", 54),
+        ("CatBoost v1 missed · 3", "class-missed", 3),
+        ("CatBoost v1 false alarms · 1", "class-false", 1),
+        ("Combined review detected · 56 / 57", "path-hit", 56),
+        ("Combined review false alarms · 25", "path-false", 25),
+        ("Review only · Additional catches (2)", "path-extra", 2),
+        ("Combined review missed · 1", "path-missed", 1),
+    ]:
+        button(label).click()
+        expect(button(label)).to_have_attribute("aria-pressed", "true")
+        expect(p.get_by_label("Filter assessments")).to_have_value(group)
+        expect(p.get_by_label("Filter records by ID")).to_have_value("")
+        expect(p.locator(".pagination")).to_contain_text(f"of {total} records")
+    expect(p.locator("[data-id]")).to_have_attribute("data-id", "CTG-0598")
+    button("Combined review missed · 1").click()
+    expect(p.locator(".pagination")).to_contain_text("of 474 records")
+    visit("model")
+    expect(p.locator(".path-results")).to_contain_text("56 of 57 caught")
+    button("Missed by both (1)").click()
+    expect(p.locator("[data-id]")).to_have_count(1)
+    p.locator('[data-id="CTG-0598"]').click()
+    expect(p.locator(".signal")).to_contain_text("Missed Pathological case")
+    visit("cases")
+    p.select_option('select[aria-label="Filter assessments"]', "path-extra")
+    expect(p.locator("[data-id]")).to_have_count(2)
+    p.locator('[data-id="CTG-0698"]').click()
+    expect(p.locator(".signal")).to_contain_text("Additional Pathological review flag")
+    button("Explanation").click()
+    expect(p.locator(".review-shap")).to_contain_text("Random forest")
+    p.locator(".language").click()
+    expect(p.locator(".review-shap")).to_contain_text("సమీక్ష")
+    p.locator(".language").click()
+    visit("dashboard")
     p.click('button:has-text("Low confidence")')
     expect(p.locator(".pagination")).to_contain_text("of 40 records")
     for band, low, high in [('Low',0,25),('Intermediate',25,75),('High',75,101)]:

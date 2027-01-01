@@ -25,7 +25,7 @@ def workspace():
             with patch.dict(app.app.config, {"DATABASE": database}):
                 with app.app.app_context():
                     try:
-                        credentials = access.bootstrap()
+                        credentials = access.bootstrap(doctor_name="doctor")
                     finally:
                         # No request teardown runs for this operator-only context.
                         access.db().close()

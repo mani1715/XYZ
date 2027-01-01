@@ -16,4 +16,7 @@ artifacts/*
 !artifacts/model.cbm
 !artifacts/stack.joblib
 !artifacts/reference.csv
+!artifacts/pathology.joblib
+!artifacts/pathology.json
+!pathology.py
 !access.py

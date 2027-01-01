@@ -9,7 +9,9 @@ import csv
 files = set(""".gitattributes README.md VIVA.md Project-Report.pdf project_report.py MODULES.md MATH.md TRIPOD.md REVIEW.md TESTING.md SUS-template.csv
 CTG-primer.pdf Foundations.ipynb LogisticRegression.ipynb KNN.ipynb SVM.ipynb RandomForest.ipynb
 .dockerignore .gitignore Dockerfile compose.yaml package.json package-lock.json tsconfig.json
-runtime.txt requirements.txt study-requirements.txt rules.json data/ctg.zip
+runtime.txt requirements.txt study-requirements.txt rules.json data/CTG.xls
+pathology.py train_pathology.py audit_pathology.py src/pathology.tsx src/pathology.css
+artifacts/pathology.joblib artifacts/pathology.json artifacts/study/pathology-audit.json
 access.py app.py dataset.py ensemble.py evaluate.py evidence.py explain.py learning.py plots.py primer.py prepare_media.py MEDIA.md
 publish_study.py report_pdf.py rules.py study.py sus.py train.py package_release.py
 browser_fixture.py smoke.py check_ui.py check_animation.py check_dashboards.py test_app.py test_study.py""".split())

@@ -23,7 +23,7 @@ MODELS = {
     "cat": "CatBoost v1 / " + fingerprint("artifacts/model.cbm", "artifacts/report.json")[:12],
     "stack": "Stack v2 / " + fingerprint("artifacts/stack.joblib")[:12],
 }
-VERSION = CONFIG["version"] + " / " + fingerprint("rules.json")[:8]
+VERSION = CONFIG["version"] + " / " + fingerprint("rules.json", "artifacts/pathology.json")[:8]
 
 
 def review(p, model):
